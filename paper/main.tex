@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=158mm,textheight=235mm,top=30mm,headheight=16pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,enumitem}
+\usepackage{microtype,fancyhdr,titlesec}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{pine}{HTML}{006560}
+\definecolor{secondary}{HTML}{425968}
+\hypersetup{colorlinks,linkcolor=pine,citecolor=pine,urlcolor=pine,
+  pdftitle={A 4/3 lower bound for tracking planar Brownian motion from counts alone},
+  pdfsubject={Tracking with a single unmarked point process and quadratic intensity},
+  pdfkeywords={planar Brownian motion, photon counting, high-contrast imaging, wavefront sensing, focal-plane probing, partially observed stochastic control, predictable feedback, long-run average cost, point process observations, Poisson random measure, predictable thinning, quadratic intensity, compensation formula, Lean 4},
+  pdfauthor={},pdfdisplaydoctitle=true}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}\bfseries COUNTING BOUNDS}
+\fancyhead[R]{\sffamily\small\color{secondary}Brownian tracking from counts alone}
+\fancyfoot[L]{\sffamily\footnotesize\color{secondary}Research note \enspace/\enspace 27 December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\color{ink}\large\bfseries}{\textcolor{pine}{\thesection}}{0.65em}{}
+\titleformat{\subsection}{\sffamily\color{ink}\normalsize\bfseries}{\textcolor{pine}{\thesubsection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.3ex plus .6ex minus .2ex}{.9ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .2ex}{.6ex}
+\titlespacing*{\paragraph}{0pt}{1.25ex plus .4ex minus .2ex}{.6em}
+\newcommand{\lean}[1]{{\small\color{pine}\texttt{#1}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{1.2pt plus .6pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\clubpenalty=9000 \widowpenalty=9000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{24.5}{28}\selectfont
+A 4/3 lower bound for tracking planar\\
+Brownian motion from counts alone\par}
+% Byline
+\smallskip
+\noindent{\sffamily\small\color{secondary}27 December 2026\par}
+\medskip
+\noindent{\sffamily\bfseries\color{pine}Abstract}\enspace
+How few photons can a probe count while tracking a moving point? We study
+planar Brownian motion observed through a single counter. It thins an
+independent unit-intensity Poisson random measure at a rate equal to the
+squared tracking error. The controller sees only past arrival times and
+an independent random seed. With unit mean square
+displacement per unit time and all probe photons counted, every admissible
+policy has long-run expected count rate at least 4/3 whenever the initial
+law has finite second moment. A finite-time bound holds for any initial law.
+Lean 4 verifies both lower bounds.
+
+\section{Experiment and results}
+
+Identify $\R^2$ with $\C$. Let $Z_t=Z_0+(B^1_t+iB^2_t)/\sqrt2$, where
+$Z_0$ has law $p$ and $B^1,B^2$ are independent standard real Brownian
+motions. Thus $\E|Z_t-Z_0|^2=t$. Take an independent random seed and
+a unit-intensity Poisson random measure $\Pi$ on the positive time-height
+quadrant. All five inputs are independent. With a predictable command
+$a_t\in\C$, the count record satisfies
+\begin{equation}\label{record}
+ N_t=\int_{(0,t]\times(0,\infty)}
+ \mathbf 1_{\{u\le |Z_v-a_v|^2\}}\,\Pi(dv,du).
+\end{equation}
+The command sees the seed and only the event times strictly before $t$.
+There is no background, second channel or free probing period.
+
+\paragraph{Finite time.}
+Fix $T>0$. Suppose \eqref{record} has a measurable, ordered, almost surely
+finite record through $T$. For any probability law $p$,
+\begin{equation}\label{finite}
+ \boxed{\displaystyle\quad \E N_T=\E\int_0^T |Z_t-a_t|^2\,dt
+ \ \ge\ \left(\frac{4T}{3}-\frac{499}{200}\right)_{\!+}.\quad}
+\end{equation}
+Here $x_+=\max(x,0)$ and both expectations may be infinite.
+The additive constant is a uniform allowance for the initial interval.
+
+\paragraph{Long run.}
+Let $p$ have finite second moment. An admissible policy uses one seed law
+and one command rule for all horizons. At each fixed $T>0$ it must have
+a record as above and finite expected integrated intensity. Optimize over
+all such policies, including the choice of seed space and law. Then
+\begin{equation}\label{rate}
+ \boxed{\displaystyle\quad c_*(p)=\inf_a\limsup_{T\to\infty}
+          \frac{\E N_T}{T} \ \ge\ \frac43.\quad}
+\end{equation}
+The class is nonempty. Replacing $\E N_T$ by expected integrated squared
+error leaves the attainable rates unchanged. Even a sequence of policies
+cannot approach a rate of one. The sharp constant and attainment remain open.
+
+\paragraph{Verification scope.}
+Lean checks \eqref{finite} and \eqref{rate} in the unit model.
+The optical comparison and the finite-rate policy in Sec.~\ref{sec:comparison}
+are separate mathematical arguments.
+
+\paragraph{Reading the bound.}
+At $T=30$, \eqref{finite} gives at least $37.505$ counts \emph{in expectation}
+for any initial law. Individual records may contain far fewer.
+
+\newpage
+\section{What the unit rate means}
+
+In the single-pixel model in \cite[Sec.~4.1]{pog}, the two components of
+the electric field drift with variance rate $q=\Lambda^2\xi^2$ per component.
+Write $\Phi=\dot N_S$ for the flux parameter. Equation (28) there gives a
+reference contrast $C_{\mathrm{ref}}=\sqrt{2q/\Phi}$ after subtracting probe intensity.
+Their Fig.~6 compares total contrast with that reference. The authors
+suggest in Sec.~5 that the need for phase diversity may prevent attainment
+of a proposed bound. Their discussion includes a broader wavefront-sensing
+system. The control problem in \eqref{record} is a specific continuous-time
+question motivated by that comparison.
+
+For a physical Brownian field $X_t$ and command $u_t$ with event intensity
+$\Phi|X_t-u_t|^2$, set
+\[
+ v=\sqrt{2q\Phi}\,t,\qquad Z_v=X_t/\sqrt{C_{\mathrm{ref}}},\qquad
+ a_v=u_t/\sqrt{C_{\mathrm{ref}}}\qquad(q,\Phi>0).
+\]
+Each coordinate now has variance rate $1/2$ and the mean-count element
+satisfies $\Phi|X_t-u_t|^2dt=|Z_v-a_v|^2dv$.
+Consequently the mean squared error averaged over physical time and divided
+by $C_{\mathrm{ref}}$ equals the expected count per unit of rescaled time. All probing
+contributes to this total. This argument gives no bound of $4/3$
+for a probe-subtracted residual.
+
+The trade-off between estimation accuracy and probe light also appears in
+the batch calculation of \cite[Sec.~4.2]{batch}, which neglects drift in
+that step. More recently, testbed measurements compared a particular
+modal controller with a photon-based benchmark \cite[Fig.~5]{testbed}.
+Such comparisons leave open what is possible over all predictable choices
+in \eqref{record}.
+
+\paragraph{Why the long run matters.}
+Start at the origin and always set $a_t=0$. Rotating the entire signal
+leaves the law of the record unchanged, so the conditional mean of $Z_t$
+stays zero. Thus the command minimizes instantaneous conditional squared
+error along its own history. Yet $\E N_T=\int_0^T t\,dt=T^2/2$.
+The cost of learning a direction matters to any strategy that aims to keep
+the long-run rate finite.
+
+\input{proof.tex}
+\input{comparison.tex}
+\newpage
+\section{Checking the result}
+
+The accompanying \lean{Check.lean} reconstructs the observation
+$\sigma$-algebra, the independent inputs, the thinning rule and the
+objectives. It applies the following two library theorems to these
+separately written statements.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Library declaration in \lean{CountingBounds} & Check in \lean{Paper}\\
+\midrule
+\eqref{finite} & \lean{Rescale.finite\_horizon} & \lean{finite\_horizon}\\
+\eqref{rate} & \lean{Arrival.four\_thirds} & \lean{four\_thirds}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The library uses Lean 4.36.0 and Mathlib v4.36.0. The Brownian and
+Poisson laws are hypotheses on the drivers, and a product measure
+provides independence. It does not assume an equation for the posterior or
+a stationary distribution.
+
+\paragraph{A short route through the code.}
+Start with \lean{Paper.controls} and \lean{Paper.counter} to verify
+what the controller observes. Check the order of the quantifiers in
+\lean{Paper.total}. Then compare the table in Sec.~\ref{pg:block} with
+\lean{TwoCopy.weight} and \lean{TwoCopy.allotment}. Finally, follow
+\lean{Rescale.Run.final} for the initial allowance and
+\lean{Arrival.four\_thirds} for the infimum.
+
+\paragraph{Reproduction.}
+From a fresh checkout, run the following with Git, Elan and Python 3.11
+or later installed. The second command includes an independent arithmetic
+check on the printed table, a Lean build, declaration and axiom checks,
+kernel replay, and compilation of the two restatements.
+\begin{quote}
+\small\ttfamily
+lake exe cache get\\
+python scripts/verify.py
+\end{quote}
+The formal sources supply the technical steps omitted from the guide.
+Replay uses the same Lean kernel and trusted imports. A reader must still
+assess how faithfully the formal statements represent a physical system.
+
+\paragraph{Provenance.}
+AI systems were used extensively for mathematical exploration,
+proof construction, Lean formalization, drafting and internal review.
+This research note has not undergone external peer review.
+
+\begin{thebibliography}{9}\small
+\bibitem{pog}
+L.~Pogorelyuk, L.~Pueyo, J.~R.~Males, K.~Cahoy and N.~J.~Kasdin.
+\href{https://doi.org/10.3847/1538-4365/ac126d}{Information-theoretical limits
+of recursive estimation and closed-loop control in high-contrast imaging}.
+\emph{Astrophys. J. Suppl. Ser.} \textbf{256}, 39 (2021).
+\href{https://arxiv.org/abs/2108.03269}{arXiv:2108.03269}.
+\bibitem{batch}
+L.~Pogorelyuk et al.
+\href{https://doi.org/10.1117/1.JATIS.8.1.019002}{Dark hole maintenance with
+modal pairwise probing in numerical simulations of Roman coronagraph instrument}.
+\emph{J. Astron. Telesc. Instrum. Syst.} \textbf{8}, 019002 (2022).
+\bibitem{testbed}
+S.~Manojkumar et al.
+\href{https://arxiv.org/abs/2610.38014}{Focal plane modal estimation of
+high-order wavefront drifts on coronagraphic testbeds}.
+\href{https://doi.org/10.1117/12.3103137}{doi:10.1117/12.3103137} (2026).
+\end{thebibliography}
+\end{document}

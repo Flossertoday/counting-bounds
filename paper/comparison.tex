@@ -1,0 +1,71 @@
+\section{A policy with finite cost}\label{sec:comparison}
+
+This section is a pencil-and-paper comparison, separate from the Lean
+proof. The zero command shows that \eqref{rate} has a nonempty feasible
+set. Here we show that a policy can also keep the rate finite. For every
+$p$ of finite second moment the following construction gives
+\[
+ c_*(p)\le \frac{3\sqrt3}{2}.
+\]
+We make no claim that this upper bound is sharp.
+
+\paragraph{Eight probes per block.}
+Fix $A,b,h>0$. On a block of length $h$ use $a_t=m+A d_t$, where
+$m$ is the current center, initially zero. Divide each block into eight equal
+subintervals, open on the left and closed on the right. The directions
+in order are
+\[
+ e_1,\ -e_1,\ e_2,\ -e_2,\ -e_2,\ e_2,\ -e_1,\ e_1 .
+\]
+This ordering gives $\int_0^h d_t\,dt=\int_0^h t d_t\,dt=0$ and
+$\int_0^h d_t d_t^\top dt=(h/2)I_2$. Only after the block ends, replace
+$m$ by $m-bJ$, where $J=\int_{(0,h]}d_t\,dN_t$ uses the counts in that
+block. This is a predictable rule. A continuous path and finite center
+give finite intensity integral on the block, so successive thinning
+constructs a measurable finite record on each finite horizon. On
+arbitrary input records use distinct hit times in each subinterval,
+measurable by counting occupied cells on refining dyadic partitions.
+Actual times are distinct almost surely.
+
+\paragraph{One step.}
+Condition on the past including the initial error $x=Z-m$.
+Write $W_t$ for the independent planar increment within the block,
+with $\E|W_t|^2=t$. Given the whole increment path, the count integral
+has mean $-Ahx+D$, where
+\[
+ D=\int_0^h d_t\big[2(x-A d_t)\cdot W_t+|W_t|^2\big]\,dt.
+\]
+The centered remainder $M=J+Ahx-D$ has conditional mean zero given
+that path. By the Poisson variance formula and $|d_t|=1$,
+\[
+ \E|M|^2=\E N_{\rm block}=h(|x|^2+A^2)+h^2/2.
+\]
+We have $\E D=0$. By Cauchy--Schwarz, symmetry and
+$\E|W_t|^4=2t^2$,
+\[
+ \E|D|^2\le h\int_0^h(2t|x-A d_t|^2+2t^2)\,dt
+ =h^3(|x|^2+A^2)+2h^4/3.
+\]
+Also $\E[W_h\cdot D]=\int_0^h t d_t\cdot(x-A d_t)\,dt=-Ah^2/2$.
+The next error is $(1-Abh)x+W_h+bD+bM$. Dropping the nonpositive
+cross term gives, for the unconditional mean squared errors at block
+starts,
+\[
+\begin{aligned}
+ P_{n+1}&\le \alpha_h P_n+\beta_h,\\
+ \alpha_h&=(1-Abh)^2+b^2 h+b^2 h^3,\\
+ \beta_h&=h+b^2(hA^2+h^2/2+h^3 A^2+2h^4/3).
+\end{aligned}
+\]
+All finite-window expected costs are therefore finite.
+
+\paragraph{Order of limits.}
+If $2Ab>b^2$, then $\alpha_h<1$ for sufficiently small fixed $h$.
+Hence $\limsup_n P_n\le\beta_h/(1-\alpha_h)$. Averaging complete
+blocks and bounding a final partial block by one more complete block
+gives rate at most $A^2+h/2+\beta_h/(1-\alpha_h)$. Now let $h\downarrow0$
+in this family of policies. With $A^2=\sqrt3/2$ and $b=2A/3$,
+\[
+ c_*(p)\le A^2+\frac{1+b^2A^2}{2Ab-b^2}=\frac{3\sqrt3}{2}.
+\]
+This bounds the infimum without assuming that a limiting policy exists.

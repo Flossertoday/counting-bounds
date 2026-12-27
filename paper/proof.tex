@@ -1,0 +1,406 @@
+\section{How two copies give a rate bound}\label{pg:proof}
+
+Our first estimate for the conditional count rate approaches one.
+To improve it, we track the separation of two independent samples
+from the same conditional law. One observed count updates the weights
+of \emph{both} samples. This produces a quadratic form whose sign
+we certify below. We cite Lean declarations for the technical steps.
+
+\subsection{The endpoint law at a fixed record}\label{pg:record}
+
+First fix the starting point and take a uniformly bounded predictable
+control. Fix the seed and an ordered record
+$\eta=(\tau_1,\ldots,\tau_m)$ through $t$. Evaluated along this record,
+the control is a deterministic function of time. Write
+\[
+ \lambda_v=|Z_v-a_v|^2,\qquad
+ w_t=\exp\!\left(-\int_0^t\lambda_v\,dv\right)
+      \prod_{i=1}^m\lambda_{\tau_i},\qquad
+ M=\mathbb E w_t,\qquad L=\mathbb E(w_t\lambda_t),
+\]
+where the expectations integrate just the Brownian paths. Use Lebesgue
+measure on each ordered time simplex, with unit mass for the empty
+record. By \lean{Hidden.Points.record\_law}, integrating out the Poisson
+heights gives the conditional record density $w_t$ given the path.
+The marginal density is $M$. When $M>0$, let $\nu$ be the law of
+$x=(Z_t-a_t)/\sqrt{s}$ under the weight $w_t/M$, for a scale $0<s\le1$.
+
+\paragraph{A test for the endpoint law.}
+Write $d\gamma(z)=\pi^{-1}e^{-|z|^2}\,d^2z$ on $\mathbb C$.
+For a standard real Brownian motion $W$, take a real linear combination
+$X$ of finitely many $W_v$, $0\le v\le t$. Put $E=\operatorname{Var}X>0$
+and $h(v)=\mathbb E[XW_v]$. Call $s$ available at $t$ if we can choose $X$
+with
+\begin{equation}\label{pg:precision}
+ h(t)=1,\qquad K=E+\int_0^t h(v)^2\,dv\le 1/s .
+\end{equation}
+At any available scale, every real Borel test $\phi$ of at most quadratic
+growth satisfies
+\begin{equation}\label{pg:single}
+ \left[\int \phi(z)|P(z)|^2\,d\gamma(z)\ge0
+     \ \text{for all complex polynomials }P\right]
+ \quad\Longrightarrow\quad \int\phi\,d\nu\ge0 .
+\end{equation}
+
+To see this, split $W_v=h(v)X/E+W_v^\perp$ in each coordinate.
+The residual paths are independent of the two Gaussian coefficients.
+Fixing the residual paths leaves $x$ equal to a translate of
+$(X_1+iX_2)/(\sqrt{2s}\,E)$. Before weighting by the likelihood,
+its Gaussian density has quadratic coefficient $sE$ in the negative
+exponent. Each $Z_v-a_v$ is affine
+in $x$, with slope $\sqrt{s}\,h(v)$. The count factors therefore
+contribute $|P(x)|^2$, while silence adds $s\int_0^t h^2$ to the
+quadratic coefficient. Relative to $\gamma$, the resulting weight
+is a positive constant times
+\[
+ e^{(1-sK)|x|^2}\,|e^{b x}P(x)|^2
+ \qquad\text{for some }b\in\mathbb C .
+\]
+Since $0\le 1-sK<1$, expand the radial exponential in nonnegative
+powers of $|x|^2$ and approximate $e^{b x}$ by its Taylor polynomials.
+The resulting finite sums of squared moduli pass the test. Gaussian
+decay justifies dominated convergence, then one integrates the residual
+paths (\lean{ShiftTest.tilt\_positive}, \lean{Records.test}).
+
+Applying \eqref{pg:single} to $\phi(x)=|x|^2-1$ gives
+$r=\int|x|^2\,d\nu=L/(sM)\ge1$, since the monomials are orthogonal
+and $\int|z|^{2j}\,d\gamma=j!$.
+Applying it twice gives the two-variable test used below. To prove
+$\langle G\rangle:=\int G\,d(\nu\otimes\nu)\ge0$, it suffices to
+integrate $G$ against $|P(x)Q(y)|^2\,d\gamma(x)d\gamma(y)$ for all $P,Q$
+and obtain a nonnegative answer. Here $G$ is Borel and bounded in
+absolute value by a constant times $(1+|x|^2)(1+|y|^2)$.
+
+\subsection{A potential and its change at a count}\label{pg:potential}
+
+Fix $0<\varepsilon\le1/4$. Our sequence has ten nonzero weights.
+Set $u_j=0$ for $j>10$ and
+\[
+ (u_0,\ldots,u_{10})
+ =\tfrac1{1000}(0,865,1354,1551,1525,1416,1344,1168,1011,621,464).
+\]
+We need a bounded smooth kernel $k$ with Gaussian moments
+\begin{equation}\label{pg:moments}
+ f_j=\frac{1}{j!}\int_0^\infty v^j k(v)e^{-v}\,dv,\qquad
+ u_j\le f_j\le u_j+\varepsilon\quad(j\ge0).
+\end{equation}
+Take real linear combinations of $k_z(v)=z^{-1}e^{-(1/z-1)v}$,
+$0<z\le1$. Their moment sequences are the same combinations of $z^j$.
+The uniform closure of their span contains each coordinate vector
+$e_i$. Indeed, subtract the first $i$ terms
+$\sum_{j<i}z^je_j$ from $(z^j)_{j\ge0}$, divide by $z^i$ and let
+$z\downarrow0$, inducting on $i$. Approximate $u$ within
+$\varepsilon/2$ and add the constant $\varepsilon/2$
+(\lean{PairTest.choose}). Both $k$ and $\ell(v)=v k''(v)+k'(v)$ are
+bounded on $[0,\infty)$ for each such choice.
+
+For the two copies $x,y$ put $A=|x|^2+|y|^2$ and $v=|x-y|^2/2$.
+In averages below, $k$ and $\ell$ are evaluated at $v$. Define
+\[
+ F=\frac{M}{2}\langle k\rangle,\qquad
+ F^+=\frac{Ms}{2r}\langle |xy|^2 k\rangle .
+\]
+Here $F^+$ is $F$ recomputed with $w_t\lambda_t$ in place of $w_t$.
+The mass becomes $L$, while each copy acquires the factor
+$|x|^2/r$ or $|y|^2/r$ in its normalized law. At zero mass take both
+potentials to be zero. We will show
+\begin{equation}\label{pg:local}
+ 0\le F\le HM,\qquad 0\le F^+\le HL,\qquad
+ \frac{4s}{3}M\le (1+\delta)L+F'+F^+,
+\end{equation}
+where $H=(1551/1000+\varepsilon)/2$ and
+$\delta=2\varepsilon+4(s^{-2}-1)$.
+
+Take the derivative at fixed $s$ for almost every $t$ after the
+last count, holding the record fixed.
+The difference $x-y$ cancels the control, so no derivative of $a_t$
+is needed. The heat generator on $k(v)$ for the two independent paths
+is $\ell(v)/s$. The two survival factors contribute $-sA k(v)$.
+Differentiating the unnormalized double integral $2MF$ and using
+$M'=-L$ gives
+\begin{equation}\label{pg:deriv}
+ F'=\frac{Ms}{2}\left\langle s^{-2}\ell-Ak+rk\right\rangle .
+\end{equation}
+The identity holds in integral form after the last count
+(\lean{Records.evolution}, \lean{Records.change\_fee}). A zero mass
+for a fixed record means the product of its count factors vanishes
+almost surely, since the survival factor is positive.
+
+For $M>0$, substitute \eqref{pg:deriv} in \eqref{pg:local} and multiply
+the difference of the right and left sides by $2r/(Ms)$. Since
+$\langle A\rangle=2r$, the result is $\langle G_r\rangle$ with
+\begin{equation}\label{pg:test}
+\begin{aligned}
+ G_r={}&2r(r-4/3)+r(s^{-2}\ell-Ak)+r^2 k+|xy|^2 k\\
+       &+(r-1/3)(A-2r)+\delta r A .
+\end{aligned}
+\end{equation}
+The term $(r-1/3)(A-2r)$ has mean zero. It lets us prove positivity
+one polynomial degree at a time.
+
+\subsection{The rational certificate for \texorpdfstring{$4/3$}{4/3}}\label{pg:block}
+
+Rotate to $z=(x+y)/\sqrt2$ and $w=(x-y)/\sqrt2$. This preserves
+$\gamma\otimes\gamma$, and now $v=|w|^2$, $A=|z|^2+|w|^2$ and
+$xy=(z^2-w^2)/2$. In the polynomial test for \eqref{pg:test}, different
+total degrees of $P(x)Q(y)$ are orthogonal by simultaneous rotation.
+Write a block of degree $n$ as
+\[
+ \sum_{j=0}^n b_j\frac{z^{n-j}w^j}{\sqrt{(n-j)!\,j!}} .
+\]
+The weights for $1,A,k,\ell,Ak$ are diagonal. Respectively, they are
+$1,n+2,f_j$ and
+\[
+ d_j=(j+1)f_{j+1}-(2j+1)f_j+jf_{j-1},\qquad
+ a_{nj}=(n-j+1)f_j+(j+1)f_{j+1},
+\]
+where $f_{-1}=u_{-1}=0$. These formulas follow by radial integration
+(\lean{PairTest.Family.heat}). Thus $0\le\langle k\rangle\le 2H$,
+even though $k$ itself need not be nonnegative. After a count the
+test still applies, since multiplying the first copy's law by
+$|x|^2/r$ replaces $P(x)$ by $xP(x)/\sqrt r$, again a polynomial,
+and similarly for the second copy. This proves both potential bounds
+in \eqref{pg:local}.
+
+For the term $|xy|^2k$, multiplication by $(z^2-w^2)/2$ sends
+the block to degree $n+2$. In the new normalized basis the coefficient
+at $j$ is
+\[
+ \tfrac12\big[\sqrt{(n-j+1)(n-j+2)}\,b_j
+                -\sqrt{j(j-1)}\,b_{j-2}\big],
+\]
+with $b_j=0$ outside $[0,n]$. Weight its squared modulus by $f_j$
+and sum. This form and the contribution of $r^2 k$ can only decrease
+if we replace $f$ by $u$. For the remaining terms use
+\[
+ s^{-2}d_j-a_{nj}+\delta(n+2)
+ \ \ge\ -(n+j+2)u_j+ju_{j-1}.
+\]
+Indeed $d_j-a_{nj}=-(n+j+2)f_j+jf_{j-1}$, and
+$d_j\ge-4(n+2)$ since $0\le f_j\le2$. This explains the one-sided
+approximation in \eqref{pg:moments} and the two parts of $\delta$.
+
+The resulting lower bound for the block integral of $G_r$ is
+\begin{equation}\label{pg:form}
+ \sum_{j=0}^n D_j|b_j|^2-\sum_{j=0}^{n-2} E_j\,
+          \operatorname{Re}(\overline{b_j}b_{j+2}),
+\end{equation}
+where an empty sum is zero and
+\[
+\begin{aligned}
+ D_j={}&2r(r-4/3)+(r-1/3)(n+2-2r)
+          +[r^2-r(n+j+2)]u_j+rju_{j-1}\\
+       &+\tfrac14\big[(n-j+1)(n-j+2)u_j+(j+1)(j+2)u_{j+2}\big],\\
+ E_j={}&\tfrac12 u_{j+2}
+        \sqrt{(j+1)(j+2)(n-j)(n-j-1)} \qquad(j+2\le n).
+\end{aligned}
+\]
+For instance, at $n=0$ the diagonal is $u_2/2-2/3=31/3000$.
+At $r=1$ the count term $u_2/2$ pays for the entire increase in
+the target slope from $1$ to $4/3$. The proof needs the same
+inequality for every $n$ and $r\ge1$.
+
+\paragraph{Splitting the cross terms.}
+Set $p_j=(n-j)B_{nj}/1000$ for $0\le j\le n$, using the table below
+with missing entries equal to zero. For $j\ge2$ set
+$q_j=E_{j-2}^2/(4p_{j-2})$ when $E_{j-2}>0$, and otherwise set $q_j=0$.
+Also $q_0=q_1=0$. The table gives $p_j>0$ whenever $E_j>0$, so that
+\[
+ E_j\operatorname{Re}(\overline{b_j}b_{j+2})
+       \le p_j|b_j|^2+q_{j+2}|b_{j+2}|^2 .
+\]
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}r*{9}{r}@{}}
+\toprule
+ $n\backslash j$ &0&1&2&3&4&5&6&7&8\\
+\midrule
+ 2&671&&&&&&&&\\
+ 3&670&934&&&&&&&\\
+ 4&669&1143&401&&&&&&\\
+ 5&668&1353&714&348&&&&&\\
+ 6&668&1564&1028&655&403&&&&\\
+ 7&668&1775&1343&995&774&591&&&\\
+ 8&667&1987&1658&1346&1138&998&629&&\\
+ 9&667&2200&1973&1698&1494&1353&937&805&\\
+ 10&667&2414&2288&2050&1846&1691&1256&962&531\\
+ 11&667&2629&2603&2402&2195&2022&1577&1221&737\\
+ 12&667&2844&2918&2753&2541&2349&1898&1508&1011\\
+ $\ge13$&660&3050&3230&3100&2880&2670&2210&1800&1220\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+It remains to verify $D_j\ge p_j+q_j$ for all $r\ge1$. For $j>10$,
+$p_j=q_j=0$ and $D_j\ge nr-(n+2)/3\ge0$. For $j\le10$, write
+$D_j-p_j-q_j=\alpha(r-1)^2+\beta(r-1)+\chi$. The row checks are
+\[
+ \alpha\ge0,\qquad \chi\ge0,\qquad
+ \beta\ge0\ \ \text{or}\ \ 4\alpha\chi-\beta^2\ge0 .
+\]
+For $n<13$ these are finite rational comparisons. For $n\ge13$ the
+table is constant down each column. The polynomials in $n-13$ for
+$\chi$ and at least one of $\beta,4\alpha\chi-\beta^2$ have degree at
+most two and nonnegative coefficients. Their values at $n=13,14,15$
+determine all coefficients. Also $\alpha=u_j$. The kernel checks the
+integer arithmetic in \lean{TwoCopy.small\_rows} and
+\lean{TwoCopy.tail\_rows}. Thus \eqref{pg:form} is nonnegative
+(\lean{TwoCopy.correctedTrace}, \lean{PairTest.certificate}).
+By the two-variable test, $\langle G_r\rangle\ge0$ as needed
+(\lean{PairTest.Tests.center}, \lean{Records.comparison}).
+
+\subsection{Summing over records}\label{pg:sum}
+
+By compensation $C(t)=\mathbb E N_t=\int_0^t\mathbb E\lambda_u\,du$
+for the bounded policy. Let $B_s(t)$ be
+the integral of $F$ over records through $t$ and over the seed law.
+The likelihood identity gives $\int M=1$, so $0\le B_s(t)\le H$
+at an available scale. Integrating $L$ over the same variables yields
+the expected intensity $\mathbb E\lambda_t$ (\lean{Arrival.actual\_earlier}).
+
+Suppose $s$ is available throughout $[a,b]$. For each record through
+$b$, integrate \eqref{pg:local} from the later of $a$ and its last
+count up to $b$, using $a$ for the empty record. Then integrate over
+all such records. On the left after rearrangement we have the initial
+value of $F$ for each record. Records already present at $a$ contribute
+$B_s(a)$. For the others, appending a count at $t$ to its preceding
+record preserves the control up to and including $t$ by predictability.
+Thus the new record starts at exactly the preceding record's $F^+(t)$.
+Appending the last time is integration over the next ordered simplex.
+Consequently the new initial values cover the entire integral of
+$F^+$ on the right. This cancellation leaves
+\begin{equation}\label{pg:period}
+ \frac{4s}{3}(b-a)+B_s(a)
+     \le (1+\delta)\big[C(b)-C(a)\big]+B_s(b).
+\end{equation}
+See \lean{Arrival.same\_price}, \lean{Rescale.boundary} and
+\lean{Rescale.period}. The bound $F^+\le HL$ makes the canceled
+integral finite.
+
+\paragraph{Availability at late times.}
+For $0<v\le t$, the choice $X=(W_t-W_{t-v})/v$ in
+\eqref{pg:precision} has $K=1/v+v/3$. To extend a direction from
+$t$ to $t+d$, replace $X$ by $(X+W_{t+d}-W_t)/(1+d)$. Its new cost
+is at most $(K+d)/(1+d)^2+d$ because the new covariance is at most
+one on the added interval. Starting at $K\le1+g$ with $g>0$,
+after $m$ steps of size $d=1/(10m)$ the bound is
+$1+d+g(1+d)^{-2m}$. Since $e^{-1/5}<41/50$, a sufficiently fine
+finite subdivision gives a cost at most $1+41g/50$. Lean uses the
+rational estimate $(200/201)^{40}\le8199/10000$ in
+\lean{Rescale.contract}. Starting with $v=1$ and applying the argument
+on successive intervals of length $1/10$ shows that
+\[
+ t_n=1+n/10,\qquad g_n=\tfrac13(41/50)^n,\qquad s_n=(1+g_n)^{-1}
+ \quad\Longrightarrow\quad
+ s_n\text{ is available for }t\ge t_n .
+\]
+
+Already \eqref{pg:period} gives the long-run result. For any $s<1$
+sufficiently close to one, take $a=t_n$ with $s_n\ge s$ and $b=T$.
+Using $C(a),B_s(a)\ge0$ gives
+\[
+ C(T)\ge
+ \frac{4s(T-t_n)/3-H}{1+2\varepsilon+4(s^{-2}-1)}\qquad(T\ge t_n).
+\]
+First let $T\to\infty$ after dividing by $T$, then take
+$s=1-\varepsilon\uparrow1$. The resulting lower limit is at least
+$4/3$. The formal long-run argument uses a fixed delay for each
+$s$ (\lean{Arrival.delay}, \lean{Arrival.asymptotic}). The delay
+depends on $s$. To retain slope $4/3$ with a uniform additive
+constant we must control what happens at the scale changes.
+
+\subsection{A uniform correction for the initial interval}\label{pg:initial}
+
+On $0<t\le1$, take $v=t$ above. The available scale
+$t-t^3/3\le(1/t+t/3)^{-1}$ gives an expected intensity of at least
+$t-t^3/3$, so $C(1)\ge5/12$ whenever $T\ge1$. Integrating
+$s_n\ge1-g_n$ on successive grid intervals yields
+\begin{equation}\label{pg:first}
+ C(t_n)\ge \frac5{12}+(t_n-1)-\frac59(1/3-g_n) .
+\end{equation}
+
+\paragraph{Changing scale.}
+Fix one kernel throughout. At a time when $s$ is available, express
+an older scale $vs$ with $0<v\le1$ in the coordinates for $s$.
+The kernel becomes $k(\cdot/v)$. Its $j$th moment in
+\eqref{pg:moments} is
+\[
+ \sum_{i\ge0}\binom{i+j}{j}v^{j+1}(1-v)^i f_{i+j},
+\]
+as is seen by summing the negative binomial series for each $k_z$.
+The weights sum to one, with total weight at $i>0$ at most
+$(j+1)(1-v)$. The table of $u_j$ gives
+$u_{i+j}\le u_j+2/(j+1)$, so this moment is at most
+$f_j+2(1-v)+\varepsilon$. The two-variable test transfers this
+diagonal comparison to the endpoint measures and yields
+\begin{equation}\label{pg:switch}
+ B_{vs}(t)\le B_s(t)+1-v+\varepsilon/2
+\end{equation}
+(\lean{Rescale.transformed}, \lean{Rescale.switch}).
+
+\paragraph{Adding the intervals.}
+Put $m_n=1+2\varepsilon+8g_n+4g_n^2$ and
+$V_n=B_{s_n}/m_n$. For $n\ge13$, $g_n\le3/100$, so
+\[
+ \frac43-\frac{4s_n}{3m_n}
+ \le\frac43(m_n-s_n)\le\frac{61}5g_n+3\varepsilon .
+\]
+Divide \eqref{pg:period} by $m_n$ on any prefix $[t_n,t]$ of
+$[t_n,t_{n+1}]$. The last display bounds the error in replacing
+its slope by $4/3$. At a completed interval use \eqref{pg:switch}
+with $v=s_n/s_{n+1}$ and $m_{n+1}\le m_n$. This gives
+\[
+\begin{aligned}
+ \tfrac43(t-t_n)+V_n(t_n)
+   &\le C(t)-C(t_n)+V_n(t)+\tfrac{61}{50}g_n+\tfrac3{10}\varepsilon,\\
+ V_n(t_{n+1})
+   &\le V_{n+1}(t_{n+1})+g_n-g_{n+1}+\varepsilon/2 .
+\end{aligned}
+\]
+The geometric errors sum to
+$\sum_{n\ge13}(61g_n/50+g_n-g_{n+1})=70g_{13}/9$.
+At fixed $T\ge t_{13}$ only finitely many intervals enter, including
+the last partial interval. Bound the final potential by $H$, use
+\eqref{pg:first}, then let $\varepsilon\downarrow0$. Thus
+\[
+ \frac{4T}{3}-C(T)
+ \le\frac{4t_{13}}3-
+ \left[\frac5{12}+t_{13}-1-\frac59(1/3-g_{13})\right]
+ +\frac{70}9 g_{13}+\frac{1551}{2000}
+ \le\frac{499}{200}.
+\]
+For $T\le1$ use nonnegativity, and for $1\le T\le t_{13}$ use
+$C(T)\ge5/12+2(T-1)/3$. See \lean{Rescale.Run.chain} and
+\lean{Rescale.Run.final}.
+
+\paragraph{Removing the restrictions.}
+The identity $\mathbb E N_T=\mathbb E\int_0^T\lambda_t\,dt$ holds
+even for infinite expectations (\lean{Compensation.count}).
+For a fixed initial point and finite expected cost, the control has
+finite expected energy. On each proposed record, replace $a_t$ by
+zero when $|a_t|^2>n$ or $\int_0^t|a_v|^2\,dv>k$. Couple these
+bounded controls to the original using the same Poisson points.
+Whenever the original energy is at most $k$, it suffices to keep
+the control unchanged at the finitely many count times for the
+original and zero controls. For all sufficiently large $n$ the
+original record then solves the truncated equation (\lean{Trim.survives}).
+Uniqueness for bounded controls and dominated convergence along
+that record recover the original integrated intensity in the limit.
+
+For fixed $k$ the truncated integrated intensity is bounded by
+$2\int_0^T|Z_t|^2\,dt+2(k+1)$. Reverse Fatou in $n$ transfers
+the lower bound on its expectation to the expectation of its
+pointwise upper limit. This upper limit satisfies the same envelope
+with $k$ replaced by the original energy and agrees with the
+original integrated intensity for all sufficiently large $k$ almost
+surely. Dominated convergence in $k$ completes the transfer
+(\lean{Trim.lift\_bound}).
+
+The bound is uniform in the initial point. Integration against $p$
+therefore gives the finite-time theorem for any prior
+(\lean{Rescale.finite\_horizon}). For the long-run infimum the zero control supplies
+an admissible record on each finite interval when $p$ has finite
+second moment. The two objectives agree for each policy, and the
+lower bound survives the infimum over policies and seed laws
+(\lean{Arrival.four\_thirds}).
