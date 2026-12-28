@@ -5,6 +5,10 @@ import argparse
 import json
 import os
 import re
+import subprocess
+import sys
+
+import release
 
 import certificate
 from kernel import ALLOWED, evidence, guard, require
@@ -33,10 +37,16 @@ def integrity():
                 "paper/proof.tex", "paper/counting-bounds.pdf",
                 "scripts/kernel.py", "scripts/replay.py", "scripts/Inventory.lean",
                 "scripts/Replay.lean", "scripts/certificate.py", "scripts/verify.py"}
+    required.update({"scripts/release.py", "FOUR_THIRDS.md", "common-zero/SHA256SUMS"})
+    required.update("common-zero/" + s for s in release.sources())
+    subprocess.run([sys.executable, "-B", "scripts/verify.py", "--sources-only"],
+                   cwd=release.NOTE, check=True)
     if (ROOT / "docs").exists():
+        release.verify_downloads()
         names = {".nojekyll", "index.html", "summary.md", "experiment.svg", "bound.js",
                  "mark.svg", "paper.css", "CITATION.bib", "LICENSE.txt", "Check.lean",
-                 "counting-bounds.pdf", "counting-bounds-lean.zip"}
+                 "counting-bounds.pdf", "counting-bounds-lean.zip", "four-thirds.html",
+                 "note.css", "common-zero.js", "common-zero.md", release.BUNDLE, *release.COPIES}
         required.update("docs/" + name for name in names)
         for page, source in [("counting-bounds.pdf", "paper/counting-bounds.pdf"),
                              ("CITATION.bib", "CITATION.bib"), ("LICENSE.txt", "LICENSE"),
@@ -98,6 +108,8 @@ def main():
                          help="Run the full proof checks without comparing the release hashes.")
     parser.add_argument("--fresh", action="store_true",
                         help="Require a new project build. No files will be deleted.")
+    parser.add_argument("--both", action="store_true",
+                        help="Also build and replay the separate analytic proof in common-zero/.")
     args = parser.parse_args()
     if args.sources_only and args.fresh:
         parser.error("--fresh requires a Lean build")
@@ -118,7 +130,10 @@ def main():
     require(before == digest(ROOT / "Check.lean"), "Check.lean changed during verification")
     if not args.development:
         integrity()
-    print("Both statements and the kernel replay passed.")
+    print("Both statements and the kernel replay passed.", flush=True)
+    if args.both:
+        subprocess.run([sys.executable, "-B", "scripts/verify.py",
+                        *(["--fresh"] if args.fresh else [])], cwd=release.NOTE, check=True)
 
 
 if __name__ == "__main__":

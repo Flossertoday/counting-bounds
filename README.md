@@ -1,73 +1,50 @@
-# A 4/3 lower bound for tracking planar Brownian motion from counts alone
+# Why one count per unit time is out of reach
 
-[Article](https://flossertoday.github.io/counting-bounds/) · [Paper · 9 pages](paper/counting-bounds.pdf) · [Theorem statements](Check.lean) · [Proof map](PROOF_MAP.md) · [Verification](VERIFICATION.md) · [BibTeX](CITATION.bib)
+[Five-page paper](common-zero/paper/common-zero.pdf) · [中文版](common-zero/paper/common-zero-zh.pdf) · [Lean statements](common-zero/Check.lean) · [Proof map](common-zero/PROOF_MAP.md) · [Self-contained Lean project](docs/common-zero-lean.zip) · [BibTeX](common-zero/CITATION.bib)
 
-**Can a single photon counter track a diffusing point at a total cost of one count per unit time?** Even a sequence of increasingly sophisticated feedback rules cannot reach that benchmark in the model below. The infimum of long-run expected count rates is **at least 4/3**. The optimal value and whether any policy attains it remain open.
+A probe tracks a point diffusing in the plane. A single counter reports **when** it clicks, with no direction or other mark. Moving the probe changes the rate at which it learns about the point. Every click spent probing counts.
 
-Moving the probe changes the rate at which the counter clicks. Each click reports an arrival time without a directional mark. The timing can help locate the point, and every photon spent probing contributes to the cost. The lower bound applies to all admissible policies, including randomized ones.
-
-## One problem in three fields
-
-| Field | What the result says |
-| --- | --- |
-| **Optics** | In a single-pixel model of focal-plane wavefront sensing for dark hole maintenance, total photon counts include the light used for phase diversity. The [high-contrast imaging benchmark](PRIOR_ART.md) supplies the unit. The theorem gives no corresponding bound on probe-subtracted contrast. |
-| **Stochastic control** | This is partially observed stochastic control with a long-run average cost. A predictable displacement changes both the observation law and the instantaneous cost. One feedback rule must work across all horizons. |
-| **Probability** | A Poisson random measure is thinned at a feedback-dependent quadratic intensity. The proof uses the likelihood of ordered arrival times, two copies of the signal, and the compensation formula for the unmarked counting process. |
-
-## Exact statements
-
-The hidden position is $Z_t=Z_0+(B_t^1,B_t^2)/\sqrt{2}$ in the plane. Here $Z_0$ has law $p$. The initial position, the two standard Brownian motions, the random seed and a unit-intensity Poisson random measure $\Pi$ on the positive time-height quadrant are mutually independent. Thus $\mathbb E\lVert Z_t-Z_0\rVert^2=t$.
-
-A predictable command $a_t$ uses only the seed and arrival times strictly before $t$. The physical intensity is $\lambda_t=\lVert Z_t-a_t\rVert^2$. The count record must satisfy the thinning equation
+Can better and better feedback rules bring the long-run expected count rate down to one? **No.** In the normalization below, the five-page proof gives
 
 $$
-N_t=\int_{(0,t]\times(0,\infty)}\mathbf{1}_{\lbrace u\le\lambda_v\rbrace} \Pi(dv,du).
+c_\ast(\mu)\ \ge\ \frac{\sqrt{42}}{3}-1\ =\ 1.160246899\ldots
 $$
 
-Only the time $v$ of each accepted point reaches the controller. Every accepted point counts.
+The key is a common zero. A click multiplies the posterior density by the squared distance from the probe and then renormalizes it. In coordinates based at the probe, each analytic factor loses its constant term. With two copies of the same posterior, this removes *both* ends of a binomial projection. Page 4 computes the loss exactly enough to get a uniform gap above one.
 
-For any initial law with **finite second moment**, optimize over all predictable rules, seed spaces and seed laws. Use one rule, seed space and seed law across all horizons. At each finite positive horizon, require a measurable, almost surely finite ordered record satisfying the thinning equation and finite expected integrated intensity. Then
+## What the theorem covers
 
-$$
-c_\ast(p)=\inf_a\limsup_{T\to\infty}\frac{\mathbb E N_T}{T}\ge\frac43.
-$$
+Let $Z_t=Z_0+(W_t^1+iW_t^2)/\sqrt2$, with independent standard Brownian motions. The initial position, both motions, the random seed and the unit Poisson random measure are independent. A predictable probe $a_t$ uses the seed and strictly earlier counts. It accepts a point at time $t$ and height $h$ exactly when $0<h\le |Z_t-a_t|^2$. The heights stay hidden. The record must be a measurable, almost surely finite solution on each window under consideration.
 
-For **any initial law** and any fixed positive horizon $T$, suppose there is a measurable, almost surely finite ordered record satisfying the thinning equation. Then
+* **Any initial law, any finite window.** The expected count equals the expected integrated intensity. Both may be infinite. See the [finite-time formula](common-zero/README.md). Even if the controller and its randomization change with the horizon, the lower limit of $\mathbb E N_T/T$ is at least $\sqrt{42}/3-1$.
+* **One controller for all horizons.** For a prior with finite second moment, fix one seed space, law and rule, requiring finite expected integrated intensity on every finite window. Take the upper limit of $\mathbb E N_T/T$, then the infimum over these controllers. This is $c_\ast(\mu)$.
+* **The actual posterior.** At each fixed positive time the two-copy inequalities hold almost surely given the seed and observed times. No prior moment assumption is needed.
 
-$$
-\mathbb E N_T=\mathbb E\int_0^T\lVert Z_t-a_t\rVert^2 dt\ge\max\left(0,\frac{4T}{3}-\frac{499}{200}\right).
-$$
+## Two proofs of a strict gap
 
-Both expectations may be infinite. At $T=30$ the bound gives at least 37.505 counts in expectation. An individual record can have far fewer.
+| Start here | Long-run lower bound | Method |
+| --- | ---: | --- |
+| [Five pages](common-zero/paper/common-zero.pdf) · [Lean](common-zero/) | $\sqrt{42}/3-1$ | One common zero, a Gaussian kernel estimate and one real parameter. All steps are analytic. |
+| [Nine pages](paper/counting-bounds.pdf) · [Lean](FOUR_THIRDS.md) | $4/3$ | A stronger estimate with a separate rational certificate. |
 
-## What has been checked?
+The analytic proof is independent of the certificate. Its constant maximizes the ratio in equation (10). The optimal tracking cost and attainment remain open. The [optical comparison](PRIOR_ART.md) explains how other ways of charging for probe light change the question.
 
-| Result | Evidence |
-| --- | --- |
-| Long-run bound and equality of attainable rate sets | Lean 4 · [Statement](Check.lean#L121) · [Proof](CountingBounds/LongRun.lean#L425) |
-| Finite-time bound and compensation identity | Lean 4 · [Statement](Check.lean#L76) · [Proof](CountingBounds/FiniteTime.lean#L393) |
-| A family of policies gives $c_\ast(p)\le 3\sqrt{3}/2$ for finite second moment | [Section 4](paper/comparison.tex) · Paper proof only |
-| Optical normalization and scope | [Section 2](paper/main.tex) · [Related work](PRIOR_ART.md) |
+## Check the five-page proof
 
-Run these commands from the repository root with Git, Elan and Python 3.11+.
+The two papers have independent Lean projects. From the repository root, with Git, Elan and Python 3.11+ installed, run
 
 ```sh
+cd common-zero
 lake exe cache get
 python scripts/verify.py
 ```
 
-The [full check](VERIFICATION.md) builds 24 modules, checks axioms, replays the proofs in Lean's kernel and checks two separately written statements. For a quick file and arithmetic check without Lean, run `python scripts/verify.py --sources-only`.
+[Verification details](common-zero/VERIFICATION.md) cover a fresh build, kernel replay, axiom checks and separate statements of the theorem and the posterior bounds. The original [certificate project](VERIFICATION.md) stays at the root so that existing source links keep working.
 
-## Research provenance
+## Provenance
 
 **Research direction and verification criteria — Yang, Zhengyin**
 
-This project grew out of experiments on optical alignment. Yang directed the investigation of tracking costs when every probing event counts, proposed searching for a single variational principle that could yield both upper and lower bounds, and set the criteria for checking that the Lean proof starts from the stated observation model.
+The project grew out of optical alignment experiments. Yang set the total-count objective and the criteria for starting the formal proof at the observation model. AI systems carried out most of the mathematical exploration, proof development, Lean formalization and writing. These research notes have not undergone external peer review.
 
-AI systems carried out most of the mathematical exploration, developed the proof of the 4/3 lower bound, formalized it in Lean, and drafted the research note. The note has not undergone external peer review.
-
-## Citation and reuse
-
-Please cite the [research note dated 27 December 2026](CITATION.bib) with the revision you used. Earlier work on this model and corrections are welcome.
-
-[MIT License](LICENSE)
+[Article](https://flossertoday.github.io/counting-bounds/) · [Analytic note citation](common-zero/CITATION.bib) · [4/3 citation](CITATION.bib) · [MIT License](LICENSE)

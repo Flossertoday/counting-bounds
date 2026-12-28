@@ -107,6 +107,7 @@ footer{padding:26px 0 35px;border-top:1px solid var(--ink)}
  .shell{width:88%;max-width:690px}
  .mast{height:72px}
  nav{gap:16px;font-size:13px}
+ nav a{white-space:nowrap}
  .intro,.chapter{display:block;padding:34px 0 42px}
  h1{font-size:clamp(36px,6.15vw,49px)}
  .trace{margin:32px auto 0;max-width:380px}
@@ -116,11 +117,13 @@ footer{padding:26px 0 35px;border-top:1px solid var(--ink)}
  .checks div{display:block}
  .checks dd{margin-top:4px}
 }
+@media(max-width:755px){
+ .mast{flex-wrap:wrap;align-content:center;gap:11px;height:auto;padding:15px 0}
+ nav{width:100%;justify-content:space-between;gap:5px}
+}
 @media(max-width:610px){
- .mast{flex-wrap:wrap;align-content:center;gap:11px;height:98px}
  .brand{font-size:22px}
  .brand img{width:28px}
- nav{width:100%;justify-content:space-between;gap:5px}
  body{font-size:16px}
  .intro{padding-top:27px}
  .issue{font-size:10px}
@@ -143,6 +146,11 @@ footer{padding:26px 0 35px;border-top:1px solid var(--ink)}
  .scale{font-size:17px}
  footer,footer div{flex-wrap:wrap;gap:12px 18px;font-size:13px}
  code{font-size:13px}
+}
+@media(max-width:425px){
+ nav{display:grid;grid-template-columns:repeat(3,auto);gap:8px 12px}
+ nav a:nth-child(3n+2){text-align:center}
+ nav a:nth-child(3n){text-align:right}
 }
 @media print{
  body{background:white;font-size:11pt}

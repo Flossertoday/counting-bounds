@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A 4/3 lower bound for tracking planar Brownian motion from counts alone</title>
+  <meta name="description" content="A Lean 4 proof of a 4/3 lower bound for planar Brownian tracking with unmarked photon counts, predictable feedback and quadratic intensity.">
+  <meta name="keywords" content="planar Brownian motion, photon counting, high-contrast imaging, wavefront sensing, focal-plane probing, partially observed stochastic control, predictable feedback, long-run average cost, point process observations, Poisson random measure, predictable thinning, quadratic intensity, compensation formula, Lean 4">
+  <meta name="citation_title" content="A 4/3 lower bound for tracking planar Brownian motion from counts alone">
+  <meta name="citation_publication_date" content="2026/12/27">
+  <meta name="citation_language" content="en">
+  <meta name="citation_abstract" content="How few photons can a probe count while tracking a moving point? We study planar Brownian motion observed through a single counter. It thins an independent unit-intensity Poisson random measure at a rate equal to the squared tracking error. The controller sees only past arrival times and an independent random seed. With unit mean square displacement per unit time and all probe photons counted, every admissible policy has long-run expected count rate at least 4/3 whenever the initial law has finite second moment. A finite-time bound holds for any initial law. Lean 4 verifies both lower bounds.">
+  <link rel="canonical" href="https://flossertoday.github.io/counting-bounds/four-thirds.html">
+  <meta name="citation_abstract_html_url" content="https://flossertoday.github.io/counting-bounds/four-thirds.html">
+  <meta name="citation_pdf_url" content="https://flossertoday.github.io/counting-bounds/counting-bounds.pdf">
+  <link rel="alternate" type="application/pdf" href="counting-bounds.pdf" title="Full text">
+  <link rel="alternate" type="text/markdown" href="summary.md" title="Mathematical summary in Markdown">
+  <link rel="alternate" type="application/x-bibtex" href="CITATION.bib" title="BibTeX record">
+  <link rel="license" href="LICENSE.txt">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="paper.css?v=20261228">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "A 4/3 lower bound for tracking planar Brownian motion from counts alone",
+  "headline": "A 4/3 lower bound for tracking planar Brownian motion from counts alone",
+  "abstract": "How few photons can a probe count while tracking a moving point? We study planar Brownian motion observed through a single counter. It thins an independent unit-intensity Poisson random measure at a rate equal to the squared tracking error. The controller sees only past arrival times and an independent random seed. With unit mean square displacement per unit time and all probe photons counted, every admissible policy has long-run expected count rate at least 4/3 whenever the initial law has finite second moment. A finite-time bound holds for any initial law. Lean 4 verifies both lower bounds.",
+  "inLanguage": "en",
+  "dateCreated": "2026-12-27",
+  "genre": "Research note",
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/license/mit",
+  "keywords": [
+    "planar Brownian motion",
+    "photon counting",
+    "high-contrast imaging",
+    "wavefront sensing",
+    "focal-plane probing",
+    "partially observed stochastic control",
+    "predictable feedback",
+    "long-run average cost",
+    "point process observations",
+    "Poisson random measure",
+    "predictable thinning",
+    "quadratic intensity",
+    "compensation formula",
+    "Lean 4"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Photon-counting optics"
+    },
+    {
+      "@type": "Thing",
+      "name": "Partially observed stochastic control"
+    },
+    {
+      "@type": "Thing",
+      "name": "Probability theory"
+    }
+  ],
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://flossertoday.github.io/counting-bounds/counting-bounds.pdf"
+  },
+  "citation": [
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Information-theoretical limits of recursive estimation and closed-loop control in high-contrast imaging",
+      "url": "https://doi.org/10.3847/1538-4365/ac126d"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Dark hole maintenance with modal pairwise probing in numerical simulations of Roman coronagraph instrument",
+      "url": "https://doi.org/10.1117/1.JATIS.8.1.019002"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Focal plane modal estimation of high-order wavefront drifts on coronagraphic testbeds",
+      "url": "https://doi.org/10.1117/12.3103137"
+    }
+  ],
+  "hasPart": {
+    "@type": "SoftwareSourceCode",
+    "name": "Counting Bounds",
+    "programmingLanguage": "Lean 4",
+    "url": "https://flossertoday.github.io/counting-bounds/counting-bounds-lean.zip",
+    "codeRepository": "https://github.com/Flossertoday/counting-bounds"
+  },
+  "url": "https://flossertoday.github.io/counting-bounds/four-thirds.html"
+}
+  </script>
+  <script defer src="bound.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#paper">Skip to the paper</a>
+<header class="shell mast">
+  <a href="#top" class="brand"><img src="mark.svg" width="34" height="34" alt="">Counting Bounds</a>
+  <nav aria-label="Article navigation">
+    <a href="index.html">Five-page proof</a><a href="#experiment">Model</a><a href="#results">Results</a><a href="#proof">Proof</a><a href="#references">References</a><a href="https://github.com/Flossertoday/counting-bounds">GitHub</a>
+  </nav>
+</header>
+<main id="paper" class="shell">
+<article>
+  <div class="intro">
+    <div class="opening">
+      <div class="issue"><span>Research note</span><time datetime="2026-12-27">27 December 2026</time></div>
+      <h1 class="citation_title">A 4/3 lower bound for tracking planar Brownian motion from counts alone</h1>
+
+      <section class="abstract" aria-labelledby="abs">
+        <h2 id="abs">Abstract</h2>
+        <p>How few photons can a probe count while tracking a moving point? We study planar Brownian motion observed through a single counter. It thins an independent unit-intensity Poisson random measure at a rate equal to the squared tracking error. The controller sees only past arrival times and an independent random seed. With unit mean square displacement per unit time and all probe photons counted, every admissible policy has long-run expected count rate at least 4/3 whenever the initial law has finite second moment. A finite-time bound holds for any initial law. Lean 4 verifies both lower bounds.</p>
+      </section>
+      <div class="actions">
+        <a class="button" href="counting-bounds.pdf"><svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 1.5h7l5 5v12H3zM10 1.5v5h5M6 10h6M6 13.5h5"/></svg>Read the paper <small>PDF</small></a>
+        <a class="textlink" href="counting-bounds-lean.zip" download>Lean sources <span aria-hidden="true">↓</span></a>
+        <a class="textlink" href="CITATION.bib" download>BibTeX <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <figure class="trace">
+      <img src="experiment.svg" alt="Schematic of a hidden planar path ending at Z, a probe at a, and a record of isolated arrival times. The counter reports the times alone." width="430" height="418">
+      <figcaption><span>Fig. 1</span> The controller sees only the ticks below the path. The drawing is schematic.</figcaption>
+    </figure>
+  </div>
+
+  <section id="experiment" class="chapter">
+    <div class="side"><span class="num">01</span><h2>What a click tells us</h2></div>
+    <div class="content">
+      <p class="lead">Doubling the distance between probe and point quadruples the instantaneous count rate. Each click reports an arrival time without a directional mark.</p>
+      <p>The hidden point starts with law <var>p</var>. Each coordinate then follows Brownian motion with variance rate 1/2, so the mean square displacement in time <var>t</var> is <var>t</var>. The initial position, the two Brownian motions driving the increments, the random seed and a unit-intensity Poisson random measure <var>Π</var> on the positive time-height quadrant are mutually independent.</p>
+      <p>The controller chooses a predictable probe position <var>a<sub>t</sub></var> using only the seed and strictly earlier arrival times. At time <var>v</var>, a point of <var>Π</var> produces a click if its height <var>u</var> is at most the physical intensity <var>λ<sub>v</sub></var>. This gives the thinning equation</p>
+      <div class="equation thinning">
+        <div>λ<sub>t</sub> = ‖Z<sub>t</sub> − a<sub>t</sub>‖²</div>
+        <div>N<sub>t</sub> = Π{(v, u) <span class="roman">:</span> <span class="nowrap">0 &lt; v ≤ t,</span> <span class="nowrap">0 &lt; u ≤ λ<sub>v</sub>}</span></div>
+        <a href="counting-bounds.pdf#page=1" aria-label="Equation 1 in the note">(1)</a>
+      </div>
+      <p>Only the arrival time <var>v</var> reaches the controller. With an off-center probe, even one early arrival can help distinguish directions. Every click counts toward the cost.</p>
+    </div>
+  </section>
+
+  <section id="results" class="chapter">
+    <div class="side"><span class="num">02</span><h2>Two lower bounds</h2></div>
+    <div class="content">
+      <h3>Long-run expected rate</h3>
+      <p>For any prior with finite second moment, minimize the long-run expected count rate over all admissible policies. Each policy uses one command rule, seed space and seed law across all horizons. At every finite positive horizon the thinning equation must have a measurable, ordered, almost surely finite record, and the expected integrated intensity must be finite.</p>
+      <div class="equation" aria-label="The infimum over policies of the limit superior of the expected count divided by time is at least four thirds">
+        <span>c<sub>∗</sub>(p) = <span class="op">inf<sub>a</sub></span> <span class="op">lim sup<sub>T → ∞</sub></span> <span class="roman">E</span>[N<sub>T</sub>] / T ≥ <b>4/3</b></span><a href="counting-bounds.pdf#page=1" aria-label="Equation 3 in the note">(3)</a>
+      </div>
+      <p>No sequence of admissible policies can approach the unit benchmark. Section 4 gives a separate paper proof of the upper bound <span class="nowrap">3√3/2</span> using a family of eight-probe policies. The optimal value and attainment remain open.</p>
+      <h3>Expected count by a fixed time</h3>
+      <p>For any initial law and any <var>T</var> &gt; 0, suppose the thinning equation has a measurable, ordered, almost surely finite record. The expected count equals the expected integrated intensity. Both may be infinite.</p>
+      <div class="equation" aria-label="Expected count by time T is at least the larger of zero and four T over three minus 499 over 200">
+        <span><span class="roman">E</span>[N<sub>T</sub>] ≥ <span class="roman">max</span>(0, 4T/3 − 499/200)</span><a href="counting-bounds.pdf#page=1" aria-label="Equation 2 in the note">(2)</a>
+      </div>
+      <figure class="calculator" aria-labelledby="fig2">
+        <figcaption id="fig2"><span>Fig. 2</span> Lower bound on the expected count</figcaption>
+        <div class="readout">
+          <div><small>Time horizon <var>T</var></small><output id="time" for="horizon">30</output></div>
+          <div><small>Expected count ≥</small><output id="cost" for="horizon">37.505</output></div>
+          <div><small>Mean rate ≥</small><output id="rate" for="horizon">1.250</output></div>
+        </div>
+        <svg class="chart" viewBox="0 0 570 196" role="img" aria-label="The lower bound starts at zero. It crosses the unit-rate benchmark at time 7.485 and then grows with slope four thirds.">
+          <path class="grid" d="M42 16H550 M42 56H550 M42 96H550 M42 136H550 M42 16V176H550"/>
+          <g class="scale" text-anchor="end"><text x="34" y="20">80</text><text x="34" y="60">60</text><text x="34" y="100">40</text><text x="34" y="140">20</text><text x="34" y="180">0</text></g>
+          <g class="scale" text-anchor="middle"><text x="42" y="193">0</text><text x="169" y="193">15</text><text x="296" y="193">30</text><text x="423" y="193">45</text><text x="550" y="193">60</text></g>
+          <path class="unit" d="M42 176L550 56"/>
+          <path class="curve" d="M42 176H57.84325L550 20.99"/>
+          <path id="guide" d="M296 176V100.99"/>
+          <circle id="sample" cx="296" cy="100.99" r="5.5"/>
+        </svg>
+        <div class="legend"><span>Finite-time lower bound</span><span>Unit rate</span></div>
+        <div id="range" hidden><label for="horizon">Time horizon</label><input type="range" min="1" max="60" value="30" id="horizon" step="1"></div>
+        <p><span id="example">At <var>T</var> = 30 the expected count is at least 37.505.</span> A single run may differ from the average. The curves show formulas. Displayed bounds are rounded down to three decimals.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter" id="connections">
+    <div class="side"><span class="num">03</span><h2>Across three fields</h2></div>
+    <div class="content">
+      <section id="optics">
+        <h3>Optics <span>Photon counting and wavefront sensing</span></h3>
+        <p>During dark hole maintenance in high-contrast imaging, focal-plane probing supplies phase diversity. In the single-pixel model studied here, each probe changes the photon rate. The total cost includes probe light. Equation (28) of <a href="https://arxiv.org/pdf/2108.03269#page=18">Pogorelyuk et al. (2021)</a> subtracts probe light, while <a href="https://arxiv.org/pdf/2108.03269#page=19">Figure 6</a> compares total contrast with that reference. Our result bounds total counts in the specified model. It gives no such bound on probe-subtracted contrast.</p>
+        <p>For field variance rate <var>q</var> per coordinate and photon flux parameter <var>Φ</var>, the reference contrast is <span class="nowrap"><var>C</var><sub>ref</sub> = √(2<var>q</var>/<var>Φ</var>)</span>. <a href="counting-bounds.pdf#page=2">Section 2</a> gives the change of units.</p>
+      </section>
+      <section id="control">
+        <h3>Stochastic control <span>Active sensing under partial observation</span></h3>
+        <p>In partially observed stochastic control, the probe acts as a sensor and a control. A predictable feedback action changes both the information in future clicks and the instantaneous loss. Even choosing the conditional mean can be costly. Starting at zero and keeping the probe there preserves rotational symmetry, so the conditional mean stays zero while the expected count grows as <var>T</var>²/2.</p>
+      </section>
+      <section id="probability">
+        <h3>Probability <span>Predictable thinning and compensation</span></h3>
+        <p>The <a href="#experiment">thinning equation</a> selects points of an independent unit-intensity Poisson random measure. The controller sees their ordered times. The quadratic intensity depends on the hidden state, so the controller cannot observe it directly. The compensation identity gives</p>
+        <div class="equation"><span><span class="roman">E</span>[N<sub>T</sub>] = <span class="roman">E</span> ∫<sub>0</sub><sup>T</sup> ‖Z<sub>t</sub> − a<sub>t</sub>‖² dt.</span></div>
+        <p>The intensity may vanish and need not be bounded above. Removing a bounded-command restriction is part of the proof.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="chapter" id="proof">
+    <div class="side"><span class="num">04</span><h2>Inside the proof</h2></div>
+    <div class="content">
+      <p class="lead">Fix one arrival record and consider two independent Brownian paths. How much can their separation change when both are weighted by that same record?</p>
+      <p>A bounded function of the separation tracks changes between events and at each click. A rational inequality controls their combined contribution. Summing over ordered records gives the expected cost bound.</p>
+      <dl class="checks">
+        <div><dt>Long run</dt><dd><code>CountingBounds.Arrival.four_thirds</code></dd></div>
+        <div><dt>Finite time</dt><dd><code>CountingBounds.Rescale.finite_horizon</code></dd></div>
+      </dl>
+      <p><a href="Check.lean" download>Check.lean</a> restates the observation law and both conclusions. Download the <a href="counting-bounds-lean.zip" download>Lean 4 sources</a> and run the commands below in the extracted project with Git, Elan and Python 3.11 or later.</p>
+      <pre><code>lake exe cache get
+python scripts/verify.py</code></pre>
+      <p class="note">Both lower bounds have Lean proofs. The physical interpretation and the upper comparison are paper arguments. AI systems assisted the mathematics, formalization, writing and internal checks. This note has not undergone external peer review.</p>
+    </div>
+  </section>
+  <section class="chapter" id="references">
+    <div class="side"><span class="num">05</span><h2>References</h2></div>
+    <div class="content"><ol class="refs">
+      <li>Pogorelyuk, L., Pueyo, L., Males, J. R., Cahoy, K., and Kasdin, N. J. (2021). <a href="https://doi.org/10.3847/1538-4365/ac126d">Information-theoretical limits of recursive estimation and closed-loop control in high-contrast imaging</a>. <em>The Astrophysical Journal Supplement Series 256, 39</em>.</li>
+      <li>Pogorelyuk, L., et al. (2022). <a href="https://doi.org/10.1117/1.JATIS.8.1.019002">Dark hole maintenance with modal pairwise probing in numerical simulations of Roman coronagraph instrument</a>. <em>Journal of Astronomical Telescopes, Instruments, and Systems 8, 019002</em>.</li>
+      <li>Manojkumar, S., et al. (2026). <a href="https://doi.org/10.1117/12.3103137">Focal plane modal estimation of high-order wavefront drifts on coronagraphic testbeds</a>. <em>Proceedings of SPIE</em>.</li>
+    </ol></div>
+  </section>
+</article>
+</main>
+<footer class="shell"><div><a href="summary.md">Markdown summary</a><a href="CITATION.bib" download>BibTeX</a><a href="LICENSE.txt">MIT License</a></div><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

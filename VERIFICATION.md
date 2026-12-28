@@ -1,6 +1,8 @@
-# Reproducing the result
+# Verifying the 4/3 proof and the two releases
 
-Use the repository root as the working directory. The [toolchain](lean-toolchain) selects Lean 4.36.0. The [lock file](lake-manifest.json) pins Mathlib v4.36.0 at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and the other dependencies. Keep this file unchanged.
+This page covers the original nine-page note. For the analytic proof alone, follow the [five-page verification guide](common-zero/VERIFICATION.md). To check both projects, first run `lake exe cache get` in each project and then `python scripts/verify.py --both` from the root. The two libraries have separate build directories.
+
+Use the repository root as the working directory for the 4/3 proof. The [toolchain](lean-toolchain) selects Lean 4.36.0. The [lock file](lake-manifest.json) pins Mathlib v4.36.0 at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and the other dependencies. Keep this file unchanged.
 
 ## Choose a check
 
@@ -10,7 +12,7 @@ Use the repository root as the working directory. The [toolchain](lean-toolchain
 python scripts/verify.py --sources-only
 ```
 
-This checks the [file hashes](SHA256SUMS), compares the table in [the note](paper/proof.tex) with [the Lean data](CountingBounds/Certificate/Weights.lean) and repeats the arithmetic using fractions. It checks 88 finite cases, 11 polynomial tails and the initial allowance. It also screens the library source for forbidden proof shortcuts. This command skips the stochastic proof. A checksum helps detect a changed copy. Authenticating the source also requires a trusted copy of the manifest or a trusted revision.
+This checks both releases' [file hashes](SHA256SUMS) and the contents of the new [analytic proof archive](docs/common-zero-lean.zip), compares the table in [the note](paper/proof.tex) with [the Lean data](CountingBounds/Certificate/Weights.lean) and repeats the arithmetic using fractions. It checks 88 finite cases, 11 polynomial tails and the initial allowance. It also screens the library source for forbidden proof shortcuts. This command skips the stochastic proof. A checksum helps detect a changed copy. Authenticating the source also requires a trusted copy of the manifest or a trusted revision.
 
 **Full check** with Git, [Elan](https://github.com/leanprover/elan) and Python 3.11+
 
