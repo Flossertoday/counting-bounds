@@ -1,0 +1,40 @@
+\tpage{02}{The law of a feedback record}
+
+By Fubini, fix the initial point $x$ and the seed outside a null set. Here $\E$ averages over Brownian increments and $\Pi$, and $\E_B$ over the increments alone. In each bounded rectangle the Poisson points are almost surely finite and have distinct times. A countable exhaustion gives distinct times everywhere. Two finite solutions cannot first disagree at a point, since identical strict pasts give the same decision there. Every prefix solves the corresponding shorter problem.
+
+\hd{A candidate list}
+Let $\cR_t$ be the disjoint union of the simplices $0<\tau_1<\dots<\tau_n\le t$. Write $\dd\eta$ for the sum of their Lebesgue measures, with unit mass on the empty list. For $\eta\in\cR_t$ put $a_u^\eta=a(u,U,\eta)$ and
+\begin{equation}
+ V_u^\eta(z)=|z-a_u^\eta|^2,\qquad
+ w_t^\eta=\exp\!\left(-\int_0^t V_u^\eta(Z_u)\,\dd u\right)
+             \prod_{j=1}^n V_{\tau_j}^\eta(Z_{\tau_j}).
+ \tag{3}
+\end{equation}
+Take $\exp(-\infty)=0$. Let $f_t^\eta$ be the area density of $C\mapsto\E_B[w_t^\eta\,\mathbf 1_{\{Z_t\in C\}}]$. Write $M_t^\eta=\int f_t^\eta$ and $L_t^\eta=\int V_t^\eta f_t^\eta$. For $t>0$ the free endpoint has a density and the finite product has every moment. The continuous version on page 3 is jointly measurable, for instance by taking limits of Gaussian convolutions. Predictability gives
+\begin{equation}
+ f_t^{\eta\cup\{t\}}=V_t^\eta f_t^\eta \qquad(\eta\in\cR_{t-}),
+ \tag{4}
+\end{equation}
+where $\cR_{t-}$ requires all times to be strictly earlier than $t$. We suppress $\eta$ along a fixed list.
+
+\hd{Why the likelihood survives feedback}
+Fix the signal path. For measurable $g\ge0$, the \href{https://arxiv.org/abs/1405.4416}{multivariate Mecke formula} gives
+\[
+ \E_\Pi\!\!\sum_{b_1,\ldots,b_n\in\Pi}^{\ne}
+ g\!\left(b_1,\ldots,b_n,\Pi-\sum_j\delta_{b_j}\right)
+ =\int \E_\Pi g(b_1,\ldots,b_n,\Pi)\prod_j\dd b_j .
+\]
+The sum runs over ordered tuples of distinct atoms. First choose them inside a rectangle of area $A$. Conditional on $k$ atoms there, a random ordering gives independent uniform points, independent of the exterior, by the multinomial law of the counts. Multiplying $\ee^{-A}A^k/k!$ by $k!/(k-n)!$ and dividing by $A^n$ leaves precisely the Poisson weight of $k-n$ atoms. Enlarge the rectangle and use monotone convergence.
+
+Select tuples in increasing time order and call their times $\eta$. Require all selected atoms to lie in
+$D=\{(u,h):0<u\le t,\ 0<h\le V_u^\eta(Z_u)\}$ and all remaining atoms to lie outside $D$. This tests (1) exactly. Joint measurability of the commands and a monotone class argument give measurability of the count in this varying region. On the right, $D$ is fixed once the times are fixed. Integrating out the heights gives the product in (3). The void probability supplies the exponential even for infinite area. Testing the record and endpoint and averaging over the signal gives joint density $f_t^\eta(z)$, record density $M_t^\eta$ and conditional density $f_t^\eta/M_t^\eta$ wherever the mass is positive.
+
+\hd{From prefixes to expected cost}
+To count arrivals, stop the test at the \kw{last selected time} $t\le T$ and let $\eta$ list only the earlier times. Each nonempty true prefix is counted once. By (4), $M_t^{\eta\cup\{t\}}=L_t^\eta$. At a deterministic $t$ test the record with $V_t^\eta(Z_t)$ and integrate in time. We get
+\begin{equation}
+ \int_{\cR_t} M_t^\eta\,\dd\eta=1,\qquad
+ \E N_T=\int_0^T\!\int_{\cR_t} L_t^\eta\,\dd\eta\dt
+       =\E\int_0^T |Z_t-a_t|^2\dt .
+ \tag{5}
+\end{equation}
+Lists ending exactly at a fixed $t$ are null. All integrals are nonnegative. This derivation of the \href{https://arxiv.org/abs/1806.00221}{point process likelihood} uses no independence of the observed increments.

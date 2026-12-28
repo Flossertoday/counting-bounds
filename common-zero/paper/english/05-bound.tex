@@ -1,0 +1,46 @@
+\tpage{05}{Summing over the records}
+
+\hd{Starting the empty record at zero}
+Along a fixed record set $v=v_t=\tanh t$ and define
+\[
+ F(t)=v^{3/2}H(f_t),\qquad F^+(t)=v^{3/2}H(V_t f_t).
+\]
+For $t>\tau$, (4) makes $F^+$ the opening value for the new record. Page 4 gives $F=v M_t S(q)\le v M_t$, $F^+\le v L_t$ and $F^+\le vF+DvL_t-A v^2 M_t$. Write $F=gu$ with $g(t)=\ee^{-t}v^{3/2}$ and $u(t)=\ee^tH(f_t)$. By (7), $u$ is nonnegative and nonincreasing. Thus for $\tau\le s<T$, $s>0$,
+\[
+ F(T)-F(s)\le\int_s^T g'(t)u(t)\dt .
+\]
+Indeed $F(r)-F(l)\le(g(r)-g(l))u(l)$ on each part $[l,r]$ of a partition. Sum and take the limit. This allows downward jumps of $u$. Differentiating only the explicit time factor and using $v'=1-v^2$ gives
+\begin{align*}
+ g'u+F^++A v^2M_t
+ &\le DvL_t+\big[\tfrac32 v'-(1-v)v\big]M_t S(q)\\
+ &\le DL_t+e(t)M_t,\qquad e(t)=\tfrac12(1-v)(3+v).
+\end{align*}
+The bracket is $e(t)\ge0$. For the empty list let $F(0)=0$ and use $F(s)\le v_s M_s\le v_s$ to let $s\downarrow0$. Otherwise start at $s=\tau$ with the last click already included. This proves
+\begin{equation}
+ F(T)+\int_\tau^T(F^++A v^2M_t)\dt
+ \ \le\ F(\tau)+\int_\tau^T(DL_t+e(t)M_t)\dt .
+ \tag{11}
+\end{equation}
+This includes $\tau=T$. Along a fixed list, $M_t\le\E_B\prod_j V_{\tau_j}(Z_{\tau_j})<\infty$. If the right side is finite, $F^+\le L_t$ gives the remaining integrability.
+
+\hd{The last click cancels exactly}
+Suppose $\E N_T<\infty$, else we are done. Integrate (11) over $\cR_T$. Separate the last coordinate in each nonempty simplex and apply (4). Then
+\[
+ \int_{\cR_T\setminus\{\varnothing\}}\!F^\eta(\tau)\,\dd\eta
+ =\int_0^T\!\int_{\cR_{t-}}\!F^{\eta\cup\{t\}}(t)\,\dd\eta\dt
+ =\int_0^T\!\int_{\cR_t}\!F^{+,\eta}(t)\,\dd\eta\dt .
+\]
+By (5) the last term is bounded by $\E N_T$, so it can be cancelled. Drop the nonnegative terminal value. Integrate the remaining terms first over $\cR_t$ and then over time. By (5),
+\[
+ D\,\E N_T\ \ge\ A\int_0^T v^2\dt-\int_0^T e(t)\dt
+  = A(T-v_T)-\frac{v_T}{2}-\log(1+v_T).
+\]
+Use $\dd t=\dd v/(1-v^2)$ for the error integral. Average over the seed and initial position to get (2). Dividing by $T$ gives the uniform lower limit. For each fixed long-run rule the upper limit is at least as large. Take the infimum.
+
+\hd{Standard complex Gaussian start}
+Now $v\equiv1$ and $e=0$. We may use (7) from $s=0$ with initial value $H(G)=1$. The cancellation gives $D\,\E N_T\ge AT-1$, hence $\E N_T\ge bT-\kappa$.\hfill$\square$
+
+\hd{Conditioning on the seed and the times alone}
+At any fixed $t>0$, mix over the prior before normalizing. The resulting posterior obeys (8)--(10) almost surely at width $\tanh t$. Before the rank-one decomposition in (6), absorb each linear exponential into the analytic factor. This gives a positive mixture over the initial point and the residual process. Replace sums by integrals on page 4 and use the product measure for the two copies.
+
+Even a prior without moments gives finite $R$. With $J=\int_0^t V_u(Z_u)\,\dd u$ we have $t|x|^2\le2J+4\int_0^t(|B_u|^2+|a_u|^2)\,\dd u$. Thus $\ee^{-J}$ absorbs every power of $J$ from the clicks and the endpoint moment. The Brownian factors have every moment by Jensen. Infinite command energy gives zero mass.

@@ -1,0 +1,69 @@
+% 在本目录运行两遍 xelatex -no-shell-escape -halt-on-error proof.tex
+\documentclass[UTF8,a4paper,11pt,fontset=none]{ctexart}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=24pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{152D3B}
+\definecolor{tea}{HTML}{006E69}
+\definecolor{dimc}{HTML}{465F70}
+\definecolor{rulec}{HTML}{B2CEC9}
+\definecolor{paper}{HTML}{ECF6F4}
+\usepackage[unicode,colorlinks=true,linkcolor=tea,urlcolor=tea,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={只看计数时刻，为什么单位计数率不可逼近},pdfauthor={},pdfsubject={从可预测反馈到长期下界的五页证明},pdfdisplaydoctitle=true}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\IfFontExistsTF{SimSun}{
+  \setCJKmainfont[BoldFont=SimHei]{SimSun}
+  \setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+  \setCJKmonofont{SimSun}
+}{
+  \setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
+  \setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+  \setCJKmonofont{FandolFang-Regular.otf}
+}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\sffamily\small\color{dimc}CountingBounds\quad / \quad 平面布朗运动与单路计数}
+\fancyhead[R]{\sffamily\small\color{tea}B.PAPER\quad 纯解析证明}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}2026.12.28\quad / \quad \href{https://github.com/Flossertoday/counting-bounds}{主定理与两拷贝不等式的 Lean 4 证明}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{tea}\thepage\quad / \quad\pageref{lastpage}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\fboxsep}{8pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\baselinestretch}{1.09}
+\raggedbottom
+\newcommand{\tpage}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{p#1}%
+ {\sffamily\bfseries\fontsize{17.6}{24}\selectfont\color{ink}%
+ \textcolor{tea}{#1}\enspace #2\par}\vspace{1.6mm}}
+\newcommand{\hd}[1]{\par\vspace{1.4mm}{\sffamily\bfseries\color{tea}\fontsize{12.2}{16}\selectfont #1\par}\nobreak}
+\newcommand{\kw}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\panel}[1]{\par\smallskip\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\smallskip}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dt}{\,\dd t}
+\newcommand{\dz}{\,\dd^2z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\ga}{\gamma}
+\newcommand{\om}{\omega}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\input{sections/01-model}
+\input{sections/02-records}
+\input{sections/03-gaussian}
+\input{sections/04-copies}
+\input{sections/05-bound}
+\label{lastpage}
+\end{document}

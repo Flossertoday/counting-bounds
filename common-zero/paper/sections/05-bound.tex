@@ -1,0 +1,49 @@
+\tpage{05}{用时变尺度把所有记录加起来}
+\hd{空表从零起算}
+沿固定记录写 $v=v_t=\tanh t$，定义
+\[
+ F(t)=v^{3/2}H(f_t),\qquad F^+(t)=v^{3/2}H(V_t f_t).
+\]
+当 $t>\tau$，由 (4)，$F^+$ 是新记录的起始势。上页末式给出 $F=v M_t S(q)\le vM_t$、$F^+\le v L_t$，以及
+$F^+\le vF+DvL_t-A v^2M_t$。写 $F=gu$，其中 $g(t)=\ee^{-t}v^{3/2}$，$u(t)=\ee^tH(f_t)$。
+由 (7)，$u$ 非负且不增，故对 $\tau\le s<T$、$s>0$ 有
+\[
+ F(T)-F(s)\le\int_s^T g'(t)u(t)\dt .
+\]
+在分割的每一小段 $[l,r]$ 用 $F(r)-F(l)\le(g(r)-g(l))u(l)$ 再取极限即可。这也允许 $u$ 向下跳变。用 $v'=1-v^2$，只对已知的时间因子求导，得
+\begin{align*}
+ g'u+F^++A v^2M_t
+ &\le DvL_t+\big[\tfrac32 v'-(1-v)v\big]M_t S(q)\\
+ &\le DL_t+e(t)M_t,\qquad e(t)=\tfrac12(1-v)(3+v).
+\end{align*}
+方括号正是 $e(t)\ge0$。对空表令 $F(0)=0$，因 $F(s)\le v_s M_s\le v_s$，可以令 $s\downarrow0$。非空表取 $s=\tau$，已计入末击。由此
+\begin{equation}
+ F(T)+\int_\tau^T(F^++A v^2M_t)\dt
+ \ \le\ F(\tau)+\int_\tau^T(DL_t+e(t)M_t)\dt .
+ \tag{11}
+\end{equation}
+式 (11) 也涵盖 $\tau=T$。沿固定表有 $M_t\le\E_B\prod_j V_{\tau_j}(Z_{\tau_j})<\infty$。右侧有限时再用 $F^+\le L_t$，即知各项可积。
+
+\hd{末次计数恰好抵消}
+若 $\E N_T=\infty$ 已得结论。否则对 (11) 按 $\cR_T$ 积分。将每个非空单纯形的最后一维单独提出，由 (4)，
+\[
+ \int_{\cR_T\setminus\{\varnothing\}}\!F^\eta(\tau)\,\dd\eta
+ =\int_0^T\!\int_{\cR_{t-}}\!F^{\eta\cup\{t\}}(t)\,\dd\eta\dt
+ =\int_0^T\!\int_{\cR_t}\!F^{+,\eta}(t)\,\dd\eta\dt .
+\]
+末项由 (5) 至多为 $\E N_T$，故可消去。舍去非负终值，其余项先积 $\cR_t$ 再积 $t$。由 (5)，
+\[
+ D\,\E N_T\ \ge\ A\int_0^T v^2\dt-\int_0^T e(t)\dt
+  = A(T-v_T)-\frac{v_T}{2}-\log(1+v_T).
+\]
+最后一项用 $\dd t=\dd v/(1-v^2)$ 即得。按初值与种子的原律混合，得到 (2)。除以 $T$ 取下极限，特别对每个固定长期规则成立。取上极限再取下确界即得所述长期界。
+
+\hd{标准复高斯启动}
+此时 $v\equiv1$、$e=0$，可从 $s=0$ 用 (7)。空表初值为 $H(G)=1$，其余抵消原样成立。因此
+$D\,\E N_T\ge AT-1$，即 $\E N_T\ge bT-\kappa$。\hfill$\square$
+
+\hd{只给定种子和记录时的后验}
+固定 $t>0$。对初始点先按先验积分再归一化，便得到给定种子与记录的真实后验，几乎处处满足 (8)–(10)，此时 $v=\tanh t$。事实上，在 (6) 的秩一分解之前，对每个初值把线性指数吸收到解析因子中，即得按初值与余过程的正混合。第 4 页只需将求和改为积分，两份混合取乘积测度。
+
+即使先验没有矩，也有 $R<\infty$。令 $J=\int_0^t V_u(Z_u)\,\dd u$，则
+$t|x|^2\le2J+4\int_0^t(|B_u|^2+|a_u|^2)\,\dd u$。故 (3) 中的 $\ee^{-J}$ 足以吸收各计数因子与末端二次矩中的初值增长，余下的布朗量由 Jensen 不等式有各阶矩。若指令能量无穷则记录质量为零。

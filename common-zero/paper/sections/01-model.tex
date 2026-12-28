@@ -1,0 +1,42 @@
+\tpage{01}{只看计数时刻，为什么单位计数率不可逼近}
+
+跟踪平面布朗运动时，把探针移远可能更快得到观测，试探也要付费。每次计数只报告时刻，却会把探针处的后验密度压到零。复制两份后验，就能算出这个共同零点的代价。
+
+\hd{实验与量词}
+以 $\C$ 表示平面，$Z_t=Z_0+(W_t^1+iW_t^2)/\sqrt2$。初值 $Z_0\sim\mu$、两条标准实布朗运动、任意可测概率空间上的种子 $U$ 及正时间、正高度象限上的单位强度泊松随机测度 $\Pi$ 相互独立。布朗增量的复方差率为 $1$，生成元为 $\Delta/4$。
+
+记录是有限有序时刻表。指令 $a_t=a(t,U,Y)\in\C$ 可预测，只读种子与 $t$ 严格以前的记录。准确地说，令 $\mathcal G_s$ 由种子和记录在 $(-\infty,s]$ 的各 Borel 子集上是否有点生成，指令对 $H\times(s,\infty)$，$H\in\mathcal G_s$，$s\in\R$ 所生成的可预测 $\sigma$ 代数可测。种子和严格过去相同的两份输入在时刻 $t$ 无法被这些生成集区分，故此时指令相同。
+
+给定 $T>0$，在上述独立输入的乘积空间上，只要求有可测的有限非降记录 $Y$，取值于 $(0,T]$。令 $N_t=\#\{j:Y_j\le t\}$，要求几乎必然对所有 $0\le t\le T$ 同时有
+\begin{equation}
+ N_t=\int_{(0,t]\times(0,\infty)}
+ \mathbf 1_{\{h\le |Z_u-a_u|^2\}}\,\Pi(\dd u,\dd h),\qquad 0\le t\le T .
+ \tag{1}
+\end{equation}
+即接受点的时间投影为 $\sum_j\delta_{Y_j}$。高度不可见，每个被接受的点都计费。
+
+\hd{定理}
+写 $v_t=\tanh t$，并令
+\[
+ y_*=\frac{12+\sqrt{42}}{34},\qquad
+ \kappa=\frac{1}{1/2+\sqrt{1+2y_*^2}},\qquad
+ b=\frac{\sqrt{42}}3-1=1.160246899\ldots .
+\]
+\panel{对任意概率先验 $\mu$、任意符合 (1) 的实验，两种期望允许为无穷大，且
+\begin{equation}
+ \E N_T=\E\int_0^T |Z_t-a_t|^2\dt
+ \ \ge\ b(T-v_T)-\kappa\left(\frac{v_T}{2}+\log(1+v_T)\right).
+ \tag{2}
+\end{equation}
+即使每个 $T$ 分别选种子空间、种子律和规则，$\liminf_{T\to\infty}\E N_T/T\ge b>1$。}
+
+长期问题要求 $\mu$ 有有限二阶矩。固定种子空间、种子律和规则，每个有限窗须有上述记录且期望积分强度有限。由第 2 页的唯一性，各整数窗的解几乎必然相容。零指令可行，故
+\[
+ c_*(\mu):=\inf_{\text{上述实验}}\limsup_{T\to\infty}\frac{\E N_T}{T}\ \ge\ b .
+\]
+若从标准复高斯 $G(z)=\pi^{-1}\ee^{-|z|^2}$ 启动，还有 $\E N_T\ge bT-\kappa$。常数 $b$ 是式 (10) 中 $A_y/D_y$ 的最大值。\href{https://flossertoday.github.io/counting-bounds/counting-bounds.pdf}{另一条证明}借助区间证书给出 $4/3$。$c_*(\mu)$ 的精确值与取等问题仍待确定。
+
+\hd{为什么以 1 为基准}
+第 4 至 5 页将证明，给定种子和过去的计数时刻，条件平均强度至少为 $v_t$。仅把它沿时间积分，就有 $\E N_T\ge\log\cosh T$，长期得到 $1$。要把这个数严格提高，关键是追踪一次计数怎样改变下一刻可用的后验。
+
+\kw{适用范围。}\href{https://arxiv.org/abs/1611.03401}{MINFLUX} 也借助移动光强极小点定位。在\href{https://arxiv.org/abs/2108.03269}{焦平面探测}中，探针光如何计费会改变问题。本文的界只针对式 (1) 中每次计数都计费的模型。

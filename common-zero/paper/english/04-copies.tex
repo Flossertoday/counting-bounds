@@ -1,0 +1,50 @@
+\tpage{04}{One click removes both end coefficients}
+
+At $t>0$ with $M_t>0$, write $v=v_t$ and use probe coordinates.
+\[
+ q(\xi)=v\,f_t(a_t^\eta+\sqrt v\,\xi)/M_t,\qquad
+ R=\int|\xi|^2q(\xi)\,\dd^2\xi=\frac{L_t}{vM_t},\qquad
+ q^+(\xi)=|\xi|^2q(\xi)/R .
+\]
+Write $G(\xi)=\pi^{-1}\ee^{-|\xi|^2}$ and $\dd\ga=G\,\dd^2\xi$. Absorbing the linear exponential in (6) gives $q=G\sum_\ell |g_\ell|^2$ with entire $g_\ell$. In the \href{https://arxiv.org/abs/1907.11009}{Bargmann--Fock basis}, set
+\[
+ g_\ell(\xi)=\sum_{j\ge0}c_{\ell j}\frac{\xi^j}{\sqrt{j!}},\qquad
+ p_j=\sum_\ell |c_{\ell j}|^2,\qquad S(q)=\sqrt{2\pi\int q^2}.
+\]
+Angular orthogonality and $\int|\xi|^{2j}\dd\ga=j!$ give $\sum p_j=1$ and $R=\sum(j+1)p_j\ge1$. Thus the conditional mean intensity is $L_t/M_t=vR\ge v$. Define
+\begin{equation}
+ m=\sum_{j\ge0}2^{-j}p_j,\qquad d=\sum_{j\ge0}(j+1)2^{-j}p_j .
+ \tag{8}
+\end{equation}
+Likewise $m=2\pi\int Gq$ and $d=4\pi\int|\xi|^2Gq$. Since $2\pi\int G^2=1$, Cauchy--Schwarz gives $m\le S(q)$.
+
+\hd{Project onto terms constant in the difference variable}
+For each $g_\ell(\xi_1)g_k(\xi_2)$, change variables to $z=(\xi_1+\xi_2)/\sqrt2$ and $w=(\xi_1-\xi_2)/\sqrt2$. This preserves $\ga\otimes\ga$. Keeping the constant term in $w$ amounts to setting $w=0$. Summing the squared norms of the projections gives
+\[
+ \int\left(\sum_\ell |g_\ell(z/\sqrt2)|^2\right)^2\dd\ga(z)
+ =2\pi\int q^2=S(q)^2 .
+\]
+The original squared norms sum to $1$, so $S(q)\le1$. Uniform convergence on circles justifies angular integration, then monotone convergence applies.
+
+A click gives $q^+$. For $Rq^+$ the factors are $\xi g_\ell$, so the projected squared norms sum to $R^2 S(q^+)^2$. The new masses are $b_0=0$ and $b_j=j p_{j-1}$, with total $R$. In degree $n$, use the orthonormal basis $\xi_1^j\xi_2^{n-j}/\sqrt{j!(n-j)!}$. The projection direction $z^n/\sqrt{n!}$ has coordinates $\sqrt{2^{-n}\binom nj}$. Both zeros force $n\ge2$ and $1\le j\le n-1$. The direction restricted to these coordinates has squared length $1-2^{1-n}$. Cauchy--Schwarz on each pair bounds this degree by $(1-2^{1-n})\sum_{j=1}^{n-1}b_j b_{n-j}$. Summing gives
+\begin{equation}
+ R^2 S(q^+)^2\le R^2-\sum_{j,k\ge1}2^{1-j-k}b_j b_k
+       =R^2-\frac{d^2}{2}.
+ \tag{9}
+\end{equation}
+Indeed $\sum_{j\ge1}2^{-j}b_j=d/2$. For $q=G$ we have $R=d=1$. Only the middle term in degree two remains, giving equality with $S(q^+)^2=1/2$.
+
+\hd{One real parameter}
+For $0\le y\le1$, the sequence $(1+(j+1)y)2^{-j}$ drops by $(1+jy)2^{-j-1}\le1/2$ at each step. Thus $m+yd\ge1+y-(R-1)/2$. Also $\sqrt{R^2-d^2/2}+yd\le R\sqrt{1+2y^2}$. Subtract to obtain
+\begin{equation}
+ R S(q^+)-S(q)\le D_y R-A_y,\quad D_y=\tfrac12+\sqrt{1+2y^2},\quad A_y=\tfrac32+y .
+ \tag{10}
+\end{equation}
+Since $b^2(1+2y^2)-(A_y-b/2)^2=((3-b)y-1)^2/2$, we have $A_y/D_y\le b$ with equality only at $y=(3-b)^{-1}=y_*$. Write $D=D_{y_*}=1/\kappa$ and $A=A_{y_*}=bD$.
+
+\kw{Physical coordinates.} Change area and multiply (10) by $\sqrt v M_t$ to obtain
+\begin{align*}
+ \sqrt v\,H(f_t)&=M_t S(q)\le M_t,\quad \sqrt v\,H(V_t f_t)=L_t S(q^+)\le L_t,\\
+ H(V_t f_t)&\le vH(f_t)+D L_t/\sqrt v-A\sqrt v\,M_t .
+\end{align*}
+At zero mass the unnormalized bounds still hold.

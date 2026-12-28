@@ -1,0 +1,49 @@
+\tpage{03}{A Gaussian direction and decay in silence}
+
+Fix a record with last time $\tau$, taking $\tau=0$ for the empty list. Let $t\ge\tau$, $t>0$, with $\int_0^t |a_u^\eta|^2\dd u<\infty$. The exponential in (3) is positive, and at each click the Gaussian position almost surely avoids the specified probe. Thus $M_t>0$. The path $B_u=Z_u-x$ is circular complex Gaussian with covariance $\min(u,w)$.
+
+\hd{Separate one direction}
+Put $h(u)=\sinh u/\sinh t$ and $X=h'(t)B_t-\int_0^t h(u)B_u\dd u$. Using $h''=h$, $h(0)=0$ and $h(t)=1$, direct integration gives
+\[
+ \E_B[B_u\overline X]=h(u),\qquad
+ E:=\E_B|X|^2=h'(t)-\int_0^t h^2=\int_0^t(h')^2>0 .
+\]
+The integral is a mean-square limit of Gaussian sums. The residual $R_u=B_u-h(u)X/E$ is jointly Gaussian with $X$ and orthogonal to it, hence independent. Substitution gives $h'(t)R_t=\int_0^t hR$. Given $R$, the endpoint $z=x+R_t+X/E$ has density $(E/\pi)\ee^{-E|z-x-R_t|^2}$ and
+\[
+ Z_u-a_u^\eta=h(u)z+c_u,\qquad c_u=x+R_u-a_u^\eta-h(u)(x+R_t).
+\]
+After multiplication by (3), the coefficient of $-|z|^2$ in the exponent is $E+\int h^2=h'(t)=1/v_t$. The linear term is $2\operatorname{Re}(\bar\beta z)$ with
+\[
+ \beta=h'(t)(x+R_t)-\int_0^t h(u)(x+R_u-a_u^\eta)\,\dd u
+       =h'(0)x+\int_0^t h(u)a_u^\eta\,\dd u .
+\]
+This is independent of $R$. What remains is $\abs{\prod_j(h(\tau_j)z+c_{\tau_j})}^2$ times a nonnegative scalar bounded by $E/\pi$. Average the outer products of the coefficient vectors with this weight. Decomposing the resulting positive semidefinite matrix into rank-one terms gives
+\begin{equation}
+ f_t(z)=\ee^{-|z|^2/v_t+2\operatorname{Re}(\bar\beta z)}
+             \sum_\ell |P_\ell(z)|^2,\qquad \deg P_\ell\le n .
+ \tag{6}
+\end{equation}
+For a standard complex Gaussian start, $\E_B$ also averages over $Z_0$. Take $x=0$, $B_u=Z_u$ and $h(u)=\ee^{u-t}$. The covariance gains $1$ but $h'(0)=h(0)$, so $\E_B[B_u\overline X]=h(u)$ still holds and $E=h(0)^2+\int_0^t(h')^2$. Now $v\equiv1$.
+
+\hd{A silent interval}
+Write $H(f)=\sqrt{2\pi}\norm f_2$ with respect to area. For $\tau\le s<t$ with a density at $s$,
+\begin{equation}
+ H(f_t)\le\ee^{-(t-s)}H(f_s).
+ \tag{7}
+\end{equation}
+Infinite command energy through $t$ gives $w_t=0$ since paths are bounded. Otherwise divide $[s,t]$ into $k$ equal cells of length $\delta$. In each use the cell average $c$ of the command and charge the mean of the two endpoint costs. Independent increments give the symmetric kernel
+\[
+ K_c(x,z)=\frac{\exp\{-|z-x|^2/\delta-\delta(|x-c|^2+|z-c|^2)/2\}}{\pi\delta}.
+\]
+Translate to $c=0$. For $g(z)=\ee^{-|z|^2}$ and $D_\delta=1+\delta+\delta^2/2$, completing the square gives
+\[
+ (K_0g)(x)=D_\delta^{-1}\exp[-(1+\delta^3/(4D_\delta))|x|^2]\le g(x)/(1+\delta).
+\]
+Integrate $(K_0\phi)^2\le(K_0g)K_0(\phi^2/g)$ and use symmetry and the same estimate again. This gives $\norm{K_c}_{2\to2}\le(1+\delta)^{-1}$.
+
+Let $\omega_\delta$ be the largest within-cell path oscillation. Jensen bounds the mesh cost by $\int_s^t(|Z_u-a_u^\eta|+\omega_\delta)^2\dd u$, which tends to the true cost. Hence the $\liminf$ of the mesh weights dominates the true weight. For a bounded nonnegative measurable $L^2$ test $\phi$, Fatou gives, in time order,
+\[
+ \int f_t\phi\le\liminf_k\int f_s K_1\cdots K_k\phi
+ \le\lim_k(1+\delta)^{-k}\norm{f_s}_2\norm\phi_2=\ee^{-(t-s)}\norm{f_s}_2\norm\phi_2.
+\]
+Take the supremum over $\norm\phi_2\le1$.

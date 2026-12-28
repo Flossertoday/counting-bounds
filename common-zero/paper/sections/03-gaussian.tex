@@ -1,0 +1,51 @@
+\tpage{03}{高斯方向给出尺度，沉默使势衰减}
+固定 $\eta$，令 $\tau$ 为末次时刻，空表取 $\tau=0$。先看 $t\ge\tau$、$t>0$ 且 $\int_0^t |a_u^\eta|^2\dd u<\infty$ 的情形。此时 (3) 中的指数为正，各 $\tau_j>0$ 处的高斯变量几乎必然避开指定点，故 $M_t>0$。写 $B_u=Z_u-x$，它是圆复高斯过程，协方差为 $\min(u,w)$。
+
+\hd{分出一个高斯方向}
+置 $h(u)=\sinh u/\sinh t$，$X=h'(t)B_t-\int_0^t h(u)B_u\dd u$。
+由 $h''=h$、$h(0)=0$、$h(t)=1$，直接积分得
+\[
+ \E_B[B_u\overline X]=h(u),\qquad
+ E:=\E_B|X|^2=h'(t)-\int_0^t h^2=\int_0^t(h')^2>0 .
+\]
+积分可用高斯和作均方逼近。余过程 $R_u=B_u-h(u)X/E$ 与 $X$ 联合高斯且正交，因而独立。代入 $X$ 的定义有 $h'(t)R_t=\int_0^t hR$。固定 $R$ 后，端点 $z=x+R_t+X/E$ 的密度是 $(E/\pi)\ee^{-E|z-x-R_t|^2}$，路径满足
+\[
+ Z_u-a_u^\eta=h(u)z+c_u,\qquad c_u=x+R_u-a_u^\eta-h(u)(x+R_t).
+\]
+乘上 (3) 后，指数中 $-|z|^2$ 的系数是 $E+\int h^2=h'(t)=1/v_t$。线性项是 $2\operatorname{Re}(\bar\beta z)$，其中
+\[
+ \beta=h'(t)(x+R_t)-\int_0^t h(u)(x+R_u-a_u^\eta)\,\dd u
+       =h'(0)x+\int_0^t h(u)a_u^\eta\,\dd u .
+\]
+它与 $R$ 无关。余下是 $\abs{\prod_j(h(\tau_j)z+c_{\tau_j})}^2$ 乘非负常数。该常数至多 $E/\pi$。平均系数向量的外积，按秩一项分解，得
+\begin{equation}
+ f_t(z)=\ee^{-|z|^2/v_t+2\operatorname{Re}(\bar\beta z)}
+             \sum_\ell |P_\ell(z)|^2,\qquad \deg P_\ell\le n .
+ \tag{6}
+\end{equation}
+
+从标准复高斯启动时只固定种子，$\E_B$ 也平均 $Z_0$。取 $x=0$、$B_u=Z_u$、$h(u)=\ee^{u-t}$。协方差多 $1$，但 $h'(0)=h(0)$，故同一 $X$ 仍有 $\E_B[B_u\overline X]=h(u)$，$E=h(0)^2+\int_0^t(h')^2$。此时 $v\equiv1$。
+
+\hd{沉默一段时间会怎样}
+令 $H(f)=\sqrt{2\pi}\norm f_2$，范数对面积取。若 $\tau\le s<t$ 且 $f_s$ 有密度，则
+\begin{equation}
+ H(f_t)\le\ee^{-(t-s)}H(f_s).
+ \tag{7}
+\end{equation}
+若到 $t$ 指令能量无穷，连续路径有界，故 $w_t=0$。否则把 $[s,t]$ 等分成 $k$ 段，长 $\delta$。每段取该段指令均值 $c$，以两端代价的平均近似沉默代价。由布朗增量独立，该步的核为
+\[
+ K_c(x,z)=\frac{\exp\{-|z-x|^2/\delta-\delta(|x-c|^2+|z-c|^2)/2\}}{\pi\delta}.
+\]
+平移后取 $c=0$。令 $g(z)=\ee^{-|z|^2}$，$D_\delta=1+\delta+\delta^2/2$。配方得
+\[
+ (K_0g)(x)=D_\delta^{-1}\exp\!\left[-(1+\delta^3/(4D_\delta))|x|^2\right]\le g(x)/(1+\delta).
+\]
+由 $(K_0\phi)^2\le(K_0g)K_0(\phi^2/g)$，积分后利用对称性再用一次上界，得 $\norm{K_c}_{2\to2}\le(1+\delta)^{-1}$。
+
+逐路径令 $\omega_\delta$ 为各段内的最大振幅。由 Jensen 不等式，每个端点 $x$ 都满足 $\delta |x-c|^2\le\int_{\text{该段}} |x-a_u^\eta|^2\dd u$。故离散总代价至多为
+$\int_s^t(|Z_u-a_u^\eta|+\omega_\delta)^2\dd u$，此上界趋于真实积分，故离散权重的下极限至少为真实权重。记按时间排列的核为 $K_1,\ldots,K_k$。由 Fatou，对有界非负可测的 $L^2$ 测试 $\phi$，
+\[
+ \int f_t\phi\le\liminf_k\int f_s K_1\cdots K_k\phi
+ \le\lim_k(1+\delta)^{-k}\norm{f_s}_2\norm\phi_2=\ee^{-(t-s)}\norm{f_s}_2\norm\phi_2 .
+\]
+在 $\norm\phi_2\le1$ 的这类测试上取上确界即得 (7)。

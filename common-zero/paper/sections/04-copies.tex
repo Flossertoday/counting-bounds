@@ -1,0 +1,52 @@
+\tpage{04}{一次计数同时删去两个端点}
+固定 $t>0$ 与正质量记录。按当前指令平移、以 $v=v_t$ 缩放，记
+\[
+ q(\xi)=v\,f_t(a_t^\eta+\sqrt v\,\xi)/M_t,\qquad
+ R=\int|\xi|^2 q(\xi)\,\dd^2\xi=\frac{L_t}{vM_t},
+ \qquad q^+(\xi)=|\xi|^2q(\xi)/R .
+\]
+写 $G(\xi)=\pi^{-1}\ee^{-|\xi|^2}$，$\dd\ga=G\,\dd^2\xi$。由 (6)，线性指数可吸收到解析因子，故 $q=G\sum_\ell |g_\ell|^2$，各 $g_\ell$ 均为整函数。在 \href{https://arxiv.org/abs/1907.11009}{Bargmann--Fock 基}下写
+\[
+ g_\ell(\xi)=\sum_{j\ge0} c_{\ell j}\frac{\xi^j}{\sqrt{j!}},\qquad
+ p_j=\sum_\ell |c_{\ell j}|^2,\qquad S(q)=\sqrt{2\pi\int q^2}.
+\]
+先按角度正交再径向积分，$\int|\xi|^{2j}\dd\ga=j!$，故
+$\sum p_j=1$、$R=\sum(j+1)p_j\ge1$，条件平均强度 $L_t/M_t=vR\ge v$。置
+\begin{equation}
+ m=\sum_{j\ge0}2^{-j}p_j,\qquad d=\sum_{j\ge0}(j+1)2^{-j}p_j .
+ \tag{8}
+\end{equation}
+同理 $m=2\pi\int Gq$，$d=4\pi\int |\xi|^2Gq$。因 $2\pi\int G^2=1$，由 Cauchy--Schwarz 得 $m\le S(q)$。
+
+\hd{差变量的零次项}
+对每一对 $g_\ell(\xi_1)g_k(\xi_2)$，在 $\ga\otimes\ga$ 下作保测度变换
+$z=(\xi_1+\xi_2)/\sqrt2,\ w=(\xi_1-\xi_2)/\sqrt2$。只留 $w$ 零次项即令 $w=0$。所有投影的平方范数之和为
+\[
+ \int\left(\sum_\ell |g_\ell(z/\sqrt2)|^2\right)^2\dd\ga(z)
+   =2\pi\int q^2=S(q)^2 .
+\]
+投影前总平方范数是 $1$，故 $S(q)\le1$。幂级数在每个圆周上一致收敛，角积分后的平方和可用单调收敛。
+
+添一击后密度为 $q^+$。对 $Rq^+$，因子变成 $\xi g_\ell$，两份投影的总平方范数为 $R^2S(q^+)^2$。新系数能量是 $b_0=0$、$b_j=j p_{j-1}$，总和为 $R$。总次数 $n$ 的标准正交基是 $\xi_1^j\xi_2^{n-j}/\sqrt{j!(n-j)!}$。投影方向 $z^n/\sqrt{n!}$ 的分量为 $\sqrt{2^{-n}\binom nj}$。因两份都缺常数项，只有 $n\ge2$ 且 $1\le j\le n-1$ 有贡献。该方向限于这些坐标的平方长度是 $1-2^{1-n}$。逐对用 Cauchy--Schwarz 后，该阶至多贡献 $(1-2^{1-n})\sum_{j=1}^{n-1} b_j b_{n-j}$。各阶相加得
+\begin{equation}
+ R^2 S(q^+)^2\le R^2-\sum_{j,k\ge1}2^{1-j-k}b_j b_k
+       =R^2-\frac{d^2}{2}.
+ \tag{9}
+\end{equation}
+末步用了 $\sum_{j\ge1}2^{-j} b_j=d/2$。例如 $q=G$ 时 $R=d=1$，计数后只余总次数 $2$ 的中间一项，$S(q^+)^2=1/2$，恰好取等。
+
+\hd{只优化一个实参数}
+取 $0\le y\le1$。数列 $(1+(j+1)y)2^{-j}$ 的相邻降幅是 $(1+jy)2^{-j-1}\le1/2$，故 $m+yd\ge 1+y-(R-1)/2$。又 $\sqrt{R^2-d^2/2}+yd\le R\sqrt{1+2y^2}$。相减得
+\begin{equation}
+ R S(q^+)-S(q)\le D_y R-A_y,\quad
+ D_y=\tfrac12+\sqrt{1+2y^2},\quad A_y=\tfrac32+y .
+ \tag{10}
+\end{equation}
+由 $b^2(1+2y^2)-(A_y-b/2)^2=((3-b)y-1)^2/2$，有 $A_y/D_y\le b$，等号仅在 $y=(3-b)^{-1}=y_*$ 成立。下文 $D=D_{y_*}=1/\kappa$，$A=A_{y_*}=bD$。
+
+\kw{换回原坐标。}面积换元并将 (10) 乘以 $\sqrt v\,M_t$，即得
+\begin{align*}
+ \sqrt v\, H(f_t)&=M_t S(q)\le M_t,\quad \sqrt v\, H(V_t f_t)=L_t S(q^+)\le L_t,\\
+ H(V_t f_t)&\le v H(f_t)+D L_t/\sqrt v-A\sqrt v\,M_t .
+\end{align*}
+零质量时，未归一化的各界仍成立。
