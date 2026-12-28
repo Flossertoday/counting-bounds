@@ -28,10 +28,12 @@ def digest(path):
 def sources():
     fixed = {".gitattributes", ".gitignore", "CITATION.bib", "Check.lean", "CountingBounds.lean",
              "LICENSE", "PROOF_MAP.md", "README.md", "VERIFICATION.md", "lean-toolchain",
-             "lake-manifest.json", "lakefile.toml"}
+             "lake-manifest.json", "lakefile.toml",
+             "paper/common-zero.pdf", "paper/common-zero-zh.pdf"}
+    # Typesetting leaves main.pdf and proof.pdf alongside the two release files.
     for name in ("CountingBounds", "paper", "scripts"):
         for path in (NOTE / name).rglob("*"):
-            if path.is_file() and path.suffix in {".lean", ".tex", ".pdf", ".py"}:
+            if path.is_file() and path.suffix in {".lean", ".tex", ".py"}:
                 fixed.add(path.relative_to(NOTE).as_posix())
     return sorted(fixed)
 

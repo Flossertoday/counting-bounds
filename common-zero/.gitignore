@@ -1,4 +1,7 @@
 /.lake/
+/paper/main.pdf
+/paper/proof.pdf
+/paper/Fandol*.otf
 /drafts/
 __pycache__/
 *.py[cod]

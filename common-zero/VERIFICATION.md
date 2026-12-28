@@ -39,4 +39,8 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 xelatex -no-shell-escape -halt-on-error proof.tex
 ```
 
-The Chinese edition uses SimSun, SimHei and Microsoft YaHei where available and otherwise requests Fandol. Its Latin fonts are TeX Gyre Pagella and Heros. The supplied PDFs use the English and Chinese release filenames, `common-zero.pdf` and `common-zero-zh.pdf`. Font substitutions can change the pagination. A kernel replay checks the mathematical declarations. It does not inspect PDF typesetting or establish the relevance of the model to a particular instrument.
+The commands produce `main.pdf` and `proof.pdf`. Compare them with `common-zero.pdf` and `common-zero-zh.pdf`. The packager includes only the two named release PDFs.
+
+The Chinese edition uses SimSun, SimHei and Microsoft YaHei, with TeX Gyre Pagella and Heros for Latin text. Without SimSun, XeLaTeX looks for Fandol. If your distribution omits these fonts, extract the `.otf` files from [CTAN’s Fandol archive](https://ctan.org/pkg/fandol) into `paper/` before compiling. This local copy needs no system installation. Both font sets gave five pages in our tests. Font substitutions can change pagination.
+
+To reproduce the PDF timestamps, set `SOURCE_DATE_EPOCH=1798416000` and `FORCE_SOURCE_DATE=1` in the environment before compiling. This corresponds to 28 December 2026 at 00:00 UTC. Matching the release bytes also depends on the fonts and TeX installation. Kernel replay checks the Lean declarations independently of typesetting.
